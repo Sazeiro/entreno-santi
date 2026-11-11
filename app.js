@@ -69,16 +69,22 @@ function cabecera(d) {
   const chips = [];
   if (d.fase) chips.push(`<span class="chip acc">${esc(d.fase.nombre)}</span>`);
   if (d.tipo === "entrenamiento") chips.push(`<span class="chip">Semana ${d.semanaFase} de la fase</span>`);
-  if (d.semanaPlan >= 1 && d.tipo !== "descanso") chips.push(`<span class="chip">Semana ${d.semanaPlan} del plan</span>`);
+  if (d.semanaPlan >= 1 && d.tipo !== "descanso" && !d.fase?.selectorManual) chips.push(`<span class="chip">Semana ${d.semanaPlan} del plan</span>`);
   if (d.especial && d.especial.nombre) chips.push(`<span class="chip">${esc(d.especial.nombre)}</span>`);
   const titulo = d.fecha === hoy ? "Hoy" : DIAS_LARGO[d.dia];
   return `<section class="card hero"><h1>${titulo}</h1><div class="sub">${fechaLinda(d.fecha)}</div><div class="chips">${chips.join("")}</div></section>`;
 }
 
+function textoArranque(d) {
+  const nombre = d.proxima ? esc(d.proxima.nombre) : "El plan";
+  const sem = d.semanaProxima > 1 ? ` (semana ${d.semanaProxima})` : "";
+  return `${nombre}${sem} arranca el <b>${fechaLinda(d.inicioPlan)}</b> (en ${d.faltan} día${d.faltan === 1 ? "" : "s"}).`;
+}
+
 function avisoCalendario(d) {
-  // Solo en la postemporada (fases que cuelgan de inicioPostemporada) o el descanso previo a ella.
+  // Solo en la postemporada (fases que cuelgan de inicioPlan) o el descanso previo a ella.
   const f = d && (d.tipo === "descanso" ? d.proxima : d.fase);
-  if (!f || !String(f.inicio).startsWith("@inicioPostemporada")) return "";
+  if (!f || !String(f.inicio).startsWith("@inicioPlan")) return "";
   return plan.config.notaCalendario ? `<section class="card"><p class="nota">${txt(plan.config.notaCalendario)}</p></section>` : "";
 }
 
@@ -86,7 +92,7 @@ function vistaDia(d) {
   let h = cabecera(d);
   if (d.tipo === "descanso") {
     h += `<section class="card"><p class="big">😴 Descanso</p><p>${txt(d.fase && d.fase.mensaje || plan.config.mensajeDescanso || "Día libre.")}</p>
-      ${d.faltan > 0 ? `<p>${d.proxima ? esc(d.proxima.nombre) : "El plan"} arranca el <b>${fechaLinda(d.inicioPlan)}</b> (en ${d.faltan} día${d.faltan === 1 ? "" : "s"}).</p>` : ""}</section>` + avisoCalendario(d);
+      ${d.faltan > 0 ? `<p>${textoArranque(d)}</p>` : ""}</section>` + avisoCalendario(d);
     return h;
   }
   if (d.tipo !== "entrenamiento") {
@@ -161,7 +167,7 @@ function abrirModal(obligatorio) {
     <h2 id="modal-titulo">¿Jugás Seven?</h2>
     <p>Para mostrarte el plan que te toca, decinos si estás en el grupo que juega el Seven.</p>
     <div class="ops">
-      <button class="op si" data-grupo="seven" ${actual === "seven" ? "aria-current='true'" : ""}>Sí, juego el Seven<small>Gym Seven hasta el 21/11 · postemporada desde el 23/11</small></button>
+      <button class="op si" data-grupo="seven" ${actual === "seven" ? "aria-current='true'" : ""}>Sí, juego el Seven<small>Gym Seven hasta el 21/11; el 23/11 te sumás en la semana 3</small></button>
       <button class="op no" data-grupo="no-seven" ${actual === "no-seven" ? "aria-current='true'" : ""}>No, no juego el Seven<small>Postemporada desde el 9/11</small></button>
     </div>
     ${obligatorio ? "" : `<button class="link cancelar" type="button">Dejar como está</button>`}

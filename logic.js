@@ -29,23 +29,22 @@ export function fechaLinda(iso, conDia = true) {
 }
 export function fechaCorta(iso) { const d = new Date(aDia(iso) * DAY); return `${d.getUTCDate()}/${d.getUTCMonth() + 1}`; }
 
-// Resuelve "@inicioPlan" / "@inicioPostemporada" o con offset "+3w" / "+10d".
-// planDeGrupo deja inicioPlan = inicioPostemporada del grupo.
+// Resuelve "@inicioPlan" o con offset "+3w" / "+10d" (también se acepta el alias @inicioPostemporada).
 export function resolverFecha(valor, plan) {
   if (!valor) return null;
   const m = /^@(?:inicioPlan|inicioPostemporada)(?:\+(\d+)([wd]))?$/.exec(valor);
   if (!m) { aDia(valor); return valor; }
   const base = plan.config.inicioPlan;
-  if (!base) throw new Error("Falta inicioPlan (¿llamaste a planDeGrupo?)");
+  if (!base) throw new Error("Falta config.inicioPlan");
   if (!m[1]) return base;
   return sumarDias(base, (+m[1]) * (m[2] === "w" ? 7 : 1));
 }
 
-// Plan visto por un grupo: filtra fases y resuelve el inicio de la postemporada.
-// No muta el plan original.
+// Plan visto por un grupo: filtra fases con "grupos" (ej. Seven tapa a Fuerza del 2/11 al 22/11).
+// El calendario de postemporada es el mismo para todos. No muta el plan original.
 export function planDeGrupo(plan, grupoId) {
   const g = plan.config && plan.config.grupos && plan.config.grupos[grupoId];
-  if (!g || !g.inicioPostemporada) throw new Error("Grupo desconocido: " + grupoId);
+  if (!g) throw new Error("Grupo desconocido: " + grupoId);
   const fases = plan.fases
     .filter((f) => !f.grupos || f.grupos.includes(grupoId))
     .map((f) => {
@@ -53,7 +52,7 @@ export function planDeGrupo(plan, grupoId) {
       const { aConfirmarPorGrupo, grupos, ...rest } = f;
       return { ...rest, aConfirmar: [...(f.aConfirmar || []), ...extra] };
     });
-  return { ...plan, config: { ...plan.config, inicioPlan: g.inicioPostemporada, grupo: g }, fases };
+  return { ...plan, config: { ...plan.config, grupo: g }, fases };
 }
 
 export function idsGrupo(plan) { return Object.keys((plan.config && plan.config.grupos) || {}); }
@@ -61,18 +60,46 @@ export function idsGrupo(plan) { return Object.keys((plan.config && plan.config.
 
 export function fasesOrdenadas(plan) {
   return plan.fases
-    .map((f) => ({ ...f, inicioIso: resolverFecha(f.inicio, plan) }))
+    .map((f) => ({
+      ...f,
+      inicioIso: resolverFecha(f.inicio, plan),
+      hastaIso: f.hasta ? resolverFecha(f.hasta, plan) : null,
+    }))
     .sort((a, b) => aDia(a.inicioIso) - aDia(b.inicioIso));
+}
+
+function contiene(f, iso) {
+  if (aDia(f.inicioIso) > aDia(iso)) return false;
+  return f.hastaIso ? aDia(iso) <= aDia(f.hastaIso) : true;
+}
+
+// Una fase con "hasta" (ej. Seven) tapa al calendario común en ese rango.
+function faseEn(iso, fs) {
+  const en = fs.filter((f) => contiene(f, iso));
+  const tapas = en.filter((f) => f.hastaIso);
+  const cand = tapas.length ? tapas : en.filter((f) => !f.hastaIso);
+  if (!cand.length) return null;
+  return cand.reduce((a, b) => (aDia(a.inicioIso) >= aDia(b.inicioIso) ? a : b));
 }
 
 export function faseDe(iso, plan) {
   const fs = fasesOrdenadas(plan);
-  let actual = null, siguiente = null;
-  for (let i = 0; i < fs.length; i++) {
-    if (aDia(fs[i].inicioIso) <= aDia(iso)) { actual = fs[i]; siguiente = fs[i + 1] || null; }
+  const fase = faseEn(iso, fs);
+  let from = null;
+  if (fase && fase.hastaIso && aDia(fase.hastaIso) >= aDia(iso)) from = sumarDias(fase.hastaIso, 1);
+  else {
+    const later = fs.find((f) => aDia(f.inicioIso) > aDia(iso));
+    from = later ? later.inicioIso : null;
   }
-  if (!actual) siguiente = fs[0] || null;
-  return { fase: actual, siguiente };
+  const siguiente = from ? faseEn(from, fs) : (!fase ? fs[0] || null : null);
+  return { fase, siguiente };
+}
+
+function fechaDeIngreso(fase, siguiente, plan) {
+  if (!siguiente) return plan.config.inicioPlan;
+  let n = aDia(siguiente.inicioIso);
+  if (fase && fase.hastaIso) n = Math.max(n, aDia(fase.hastaIso) + 1);
+  return aIso(n);
 }
 
 function resolverSesion(valor, fase) {
@@ -111,8 +138,9 @@ export function diaDelPlan(iso, plan, grupoId) {
   const base = { fecha: iso, dia, semanaPlan: semanaRelativa(iso, plan.config.inicioPlan), siguiente };
   if (!fase || fase.tipo === "descanso") {
     // Cuenta regresiva hasta la próxima fase (o hasta inicioPlan si no hay ninguna cargada).
-    const inicio = siguiente ? siguiente.inicioIso : plan.config.inicioPlan;
-    return { ...base, tipo: "descanso", fase, faltan: Math.max(0, aDia(inicio) - aDia(iso)), inicioPlan: inicio, proxima: siguiente };
+    const inicio = fechaDeIngreso(fase, siguiente, plan);
+    const semanaProxima = siguiente && siguiente.inicioIso ? semanaRelativa(inicio, siguiente.inicioIso) : null;
+    return { ...base, tipo: "descanso", fase, faltan: Math.max(0, aDia(inicio) - aDia(iso)), inicioPlan: inicio, proxima: siguiente, semanaProxima };
   }
   const semanaFase = semanaRelativa(iso, fase.inicioIso);
   if (fase.tipo !== "entrenamiento") return { ...base, tipo: fase.tipo, fase, semanaFase };
