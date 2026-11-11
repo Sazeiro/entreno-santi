@@ -1,13 +1,25 @@
 {
   "version": 1,
-  "actualizado": "2026-11-02",
+  "actualizado": "2026-11-11",
   "fuente": "Club San Carlos · Planificación física Plantel Superior · Postemporada 2026 / Pretemporada 2027 (PDF del staff, versión actualizada) + Plan Gym Seven San Carlos (recibido 2/11/2026)",
   "config": {
-    "inicioPlan": "2026-11-23",
-    "inicioPlanConfirmado": false,
     "zonaHoraria": "America/Argentina/Buenos_Aires",
     "mensajeDescanso": "Fin de temporada: semanas libres de trabajo físico. Descansen, duerman bien y coman rico.",
-    "notaCalendario": "Calendario orientativo: algunos jugadores se suman después a la postemporada."
+    "notaCalendario": "Calendario orientativo: algunos jugadores se suman después a la postemporada.",
+    "grupos": {
+      "seven": {
+        "id": "seven",
+        "nombre": "Seven",
+        "etiqueta": "Seven",
+        "inicioPostemporada": "2026-11-23"
+      },
+      "no-seven": {
+        "id": "no-seven",
+        "nombre": "No Seven",
+        "etiqueta": "No Seven",
+        "inicioPostemporada": "2026-11-09"
+      }
+    }
   },
   "bloques": {
     "activacion": {
@@ -146,7 +158,7 @@
       "nombre": "Descanso",
       "tipo": "descanso",
       "inicio": "2026-10-26",
-      "descripcion": "Semanas libres de trabajo físico para el plantel, antes del plan del Seven."
+      "descripcion": "Semanas libres de trabajo físico para el plantel."
     },
     {
       "id": "seven",
@@ -429,7 +441,10 @@
             }
           ]
         }
-      }
+      },
+      "grupos": [
+        "seven"
+      ]
     },
     {
       "id": "post-seven",
@@ -437,19 +452,21 @@
       "tipo": "descanso",
       "inicio": "2026-11-22",
       "descripcion": "Día libre después del Seven.",
-      "mensaje": "Después del Seven arranca la postemporada (fecha a definir). Mientras tanto, descanso y recuperación."
+      "mensaje": "Después del Seven arranca la postemporada. Mientras tanto, descanso y recuperación.",
+      "grupos": [
+        "seven"
+      ]
     },
     {
       "id": "fuerza",
       "nombre": "Fuerza",
       "tipo": "entrenamiento",
-      "inicio": "@inicioPlan",
-      "descripcion": "Postemporada noviembre-diciembre 2026, después del Seven: 4 días de gimnasio por semana + campo. Fecha de inicio a definir.",
+      "inicio": "@inicioPostemporada",
+      "descripcion": "Postemporada: 4 días de gimnasio por semana + campo. Dura 8 semanas (el grupo Seven arranca 2 semanas más tarde).",
       "descansoSeries": "Descanso entre series: pecho, espalda y piernas 120 seg; hombros, bíceps y tríceps 90 seg.",
       "aConfirmar": [
-        "Fecha de inicio después del Seven: a definir (por ahora se muestra desde el lunes 23/11/2026, orientativo).",
         "Qué día de la semana va cada sesión (por defecto: Día 1 lunes, Día 2 martes, Día 3 jueves, Día 4 viernes).",
-        "Con inicio el 23/11 la fase dura 6 semanas (hasta el 3/1): en las semanas 5 y 6 se repite el plan de campo de 4 semanas desde la semana 1 (a confirmar con el staff)."
+        "Semanas 5 a 8: se repite el plan de campo de 4 semanas desde la semana 1 (el plan tiene solo 4 semanas; a confirmar con el staff)."
       ],
       "semanaTipo": {
         "lun": "D1",
@@ -693,19 +710,22 @@
             }
           ]
         }
+      },
+      "aConfirmarPorGrupo": {
+        "seven": [
+          "La extensión de Fuerza hasta el 17/1/2027 (8 semanas completas, corrida 2 semanas por el Seven) es interpretación nuestra; a confirmar con el staff."
+        ]
       }
     },
     {
       "id": "hipertrofia",
       "nombre": "Hipertrofia",
       "tipo": "entrenamiento",
-      "inicio": "2027-01-04",
-      "descripcion": "Enero 2027: 3 días de gimnasio por semana, 4 x 12.",
+      "inicio": "@inicioPostemporada+8w",
+      "descripcion": "Enero 2027: 3 días de gimnasio por semana, 4 x 12. Dura hasta la Pretemporada 2027 (fija el 1/2 para ambos grupos).",
       "descansoSeries": "Descanso entre series: pecho, espalda y piernas 90 seg; hombros, bíceps y tríceps 60 seg.",
       "aConfirmar": [
-        "Fecha exacta de inicio de hipertrofia (por defecto: lunes 4/1/2027).",
-        "Qué día de la semana va cada sesión (por defecto: Día 1 lunes, Día 2 miércoles, Día 3 viernes).",
-        "Semana 4 de enero: el plan de campo de enero tiene 3 semanas; el campo programado de esa semana queda a confirmar."
+        "Qué día de la semana va cada sesión (por defecto: Día 1 lunes, Día 2 miércoles, Día 3 viernes)."
       ],
       "semanaTipo": {
         "lun": "D1",
@@ -880,6 +900,15 @@
             }
           ]
         }
+      },
+      "aConfirmarPorGrupo": {
+        "seven": [
+          "Hipertrofia dura 2 semanas (18/1 al 31/1/2027) porque la Pretemporada 2027 arranca fija el 1/2: es interpretación nuestra; a confirmar con el staff.",
+          "Campo p4 (plan de enero, 3 semanas): en esas 2 semanas se ven las semanas 1 y 2 de p4, calculadas por semana de fase. No llega a la semana 3."
+        ],
+        "no-seven": [
+          "Campo p4 (plan de enero, 3 semanas): semanas 1 a 3 de Hipertrofia ven las semanas 1 a 3 de p4 (por semana de fase). Semana 4 de Hipertrofia (25/1 al 31/1) queda a confirmar, porque p4 solo tiene 3 semanas."
+        ]
       }
     },
     {

@@ -1,10 +1,12 @@
-import { hoyEnZona, diaDelPlan as diaBase, semanaDelPlan as semanaBase, conEleccion, sumarDias, lunesDe, fechaLinda, fechaCorta, DIAS_LARGO } from "./logic.js";
+import { hoyEnZona, diaDelPlan as diaBase, semanaDelPlan as semanaBase, conEleccion, planDeGrupo, sumarDias, lunesDe, fechaLinda, fechaCorta, DIAS_LARGO } from "./logic.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const txt = (t) => esc(t).replace(/(a confirmar)/gi, '<span class="aconf">$1</span>');
 
-let plan, hoy, fecha, vista = "hoy";
+const KEY_GRUPO = "entreno:grupo";
+
+let planRaw, plan, grupo, hoy, fecha, vista = "hoy";
 
 function leerUrl() {
   const q = new URLSearchParams(location.search);
@@ -73,26 +75,24 @@ function cabecera(d) {
   return `<section class="card hero"><h1>${titulo}</h1><div class="sub">${fechaLinda(d.fecha)}</div><div class="chips">${chips.join("")}</div></section>`;
 }
 
-function avisoInicio(d) {
-  // Solo en las fases que cuelgan de inicioPlan (postemporada) o en el descanso previo a ellas.
+function avisoCalendario(d) {
+  // Solo en la postemporada (fases que cuelgan de inicioPostemporada) o el descanso previo a ella.
   const f = d && (d.tipo === "descanso" ? d.proxima : d.fase);
-  if (!f || !String(f.inicio).startsWith("@inicioPlan")) return "";
-  const cal = plan.config.notaCalendario ? `<section class="card"><p class="nota">${txt(plan.config.notaCalendario)}</p></section>` : "";
-  if (plan.config.inicioPlanConfirmado) return cal;
-  return cal + `<section class="card aviso"><b>Después del Seven: postemporada, fecha a definir.</b> Por ahora se muestra de forma <b>orientativa</b> arrancando el ${fechaLinda(plan.config.inicioPlan)}. Cuando el staff confirme la fecha, se actualiza y todo se recalcula solo.</section>`;
+  if (!f || !String(f.inicio).startsWith("@inicioPostemporada")) return "";
+  return plan.config.notaCalendario ? `<section class="card"><p class="nota">${txt(plan.config.notaCalendario)}</p></section>` : "";
 }
 
 function vistaDia(d) {
   let h = cabecera(d);
   if (d.tipo === "descanso") {
     h += `<section class="card"><p class="big">😴 Descanso</p><p>${txt(d.fase && d.fase.mensaje || plan.config.mensajeDescanso || "Día libre.")}</p>
-      ${d.faltan > 0 ? `<p>${d.proxima ? esc(d.proxima.nombre) : "El plan"} arranca el <b>${fechaLinda(d.inicioPlan)}</b> (en ${d.faltan} día${d.faltan === 1 ? "" : "s"})${d.proxima && d.proxima.inicio === "@inicioPlan" && !plan.config.inicioPlanConfirmado ? ", fecha orientativa" : ""}.</p>` : ""}</section>` + avisoInicio(d);
+      ${d.faltan > 0 ? `<p>${d.proxima ? esc(d.proxima.nombre) : "El plan"} arranca el <b>${fechaLinda(d.inicioPlan)}</b> (en ${d.faltan} día${d.faltan === 1 ? "" : "s"}).</p>` : ""}</section>` + avisoCalendario(d);
     return h;
   }
   if (d.tipo !== "entrenamiento") {
     return h + `<section class="card"><p class="big">📋 ${esc(d.fase.nombre)}</p><p>${txt(d.fase.descripcion || "Plan a definir.")}</p><p>Plan <span class="aconf">a confirmar</span>: cuando llegue el plan nuevo del club se carga acá.</p></section>`;
   }
-  h += avisoInicio(d); // arriba de todo: la fecha post-Seven es orientativa
+  h += avisoCalendario(d);
   if (d.fase.selectorManual && !d.sesion) {
     h += `<section class="card"><p class="big">Día libre</p><p>Hoy no hay sesión sugerida. Si querés entrenar, <b>elegí tu sesión</b> abajo.</p></section>` + selectorSesion(d);
   } else if (d.sesion) {
@@ -117,15 +117,69 @@ function vistaSemana() {
     else if (d.tipo !== "entrenamiento") s = esc(d.fase.nombre) + " · a definir";
     else if (d.fase.selectorManual) s = d.sesion ? "🏋️ " + esc(d.sesion.titulo) + (d.sugerida ? ' · sugerido, <span class="aconf">a confirmar</span>' : " · elegida") : "Día libre · elegí tu sesión";
     else s = (d.sesion ? "🏋️ " + esc(d.sesion.titulo) : "Sin gimnasio") + (d.campo && !d.campo.aConfirmar ? " · 🏃 campo opcional" : "");
-    return `<button class="sem-dia${d.fecha === hoy ? " hoy" : ""}" data-ir="${d.fecha}"><div class="d">${DIAS_LARGO[d.dia]} ${fechaCorta(d.fecha)}${d.fecha === hoy ? " · hoy" : ""}</div><div class="s">${s}</div></button>`;
+  return `<button class="sem-dia${d.fecha === hoy ? " hoy" : ""}" data-ir="${d.fecha}"><div class="d">${DIAS_LARGO[d.dia]} ${fechaCorta(d.fecha)}${d.fecha === hoy ? " · hoy" : ""}</div><div class="s">${s}</div></button>`;
   }).join("");
   const c = dias.find((d) => d.campo && !d.campo.aConfirmar);
   if (c) h += `<section class="card"><h2>🏃 Campo de la semana</h2><p class="nota">${esc(c.campo.nombre)} · semana ${c.campo.semanaPlan}: elegí ${c.campo.sesionesPorSemana} opciones distintas.</p><ol>${c.campo.opciones.map((o) => `<li>${txt(o.texto)}</li>`).join("")}</ol></section>`;
   if (dias[0].fase && dias[0].fase.selectorManual) h += `<section class="card"><p class="nota">${txt(dias[0].fase.notaSugerencia || "")} Sin campo programado.</p></section>`;
-  return h + (dias.map(avisoInicio).find(Boolean) || "");
+  return h + (dias.map(avisoCalendario).find(Boolean) || "");
+}
+
+function leerGrupo() {
+  try {
+    const id = localStorage.getItem(KEY_GRUPO);
+    return planRaw.config.grupos && planRaw.config.grupos[id] ? id : null;
+  } catch { return null; }
+}
+
+function aplicarGrupo(id) {
+  grupo = id;
+  plan = planDeGrupo(planRaw, id);
+  const btn = $("#grupo-btn");
+  const et = plan.config.grupo.etiqueta || plan.config.grupo.nombre;
+  btn.hidden = false;
+  btn.textContent = `Grupo: ${et} · cambiar`;
+  document.body.dataset.grupo = id;
+  render();
+}
+
+function cerrarModal() {
+  const el = $("#modal");
+  el.hidden = true;
+  el.innerHTML = "";
+  document.body.classList.remove("con-modal");
+}
+
+function abrirModal(obligatorio) {
+  const el = $("#modal");
+  const g = planRaw.config.grupos;
+  const actual = grupo;
+  el.hidden = false;
+  document.body.classList.add("con-modal");
+  el.innerHTML = `<div class="caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <img src="icons/escudo.png" alt="" width="48" height="58">
+    <h2 id="modal-titulo">¿Jugás Seven?</h2>
+    <p>Para mostrarte el plan que te toca, decinos si estás en el grupo que juega el Seven.</p>
+    <div class="ops">
+      <button class="op si" data-grupo="seven" ${actual === "seven" ? "aria-current='true'" : ""}>Sí, juego el Seven<small>Gym Seven hasta el 21/11 · postemporada desde el 23/11</small></button>
+      <button class="op no" data-grupo="no-seven" ${actual === "no-seven" ? "aria-current='true'" : ""}>No, no juego el Seven<small>Postemporada desde el 9/11</small></button>
+    </div>
+    ${obligatorio ? "" : `<button class="link cancelar" type="button">Dejar como está</button>`}
+  </div>`;
+  el.querySelectorAll("[data-grupo]").forEach((b) => {
+    b.onclick = () => {
+      try { localStorage.setItem(KEY_GRUPO, b.dataset.grupo); } catch {}
+      aplicarGrupo(b.dataset.grupo);
+      cerrarModal();
+    };
+  });
+  const cancel = el.querySelector(".cancelar");
+  if (cancel) cancel.onclick = cerrarModal;
+  (el.querySelector("[data-grupo]") || el).focus();
 }
 
 function render() {
+  if (!plan) return;
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.vista === vista));
   $("#fecha").value = fecha;
   $("#fecha-label").textContent = vista === "hoy" ? (fecha === hoy ? "Hoy · " : "") + fechaLinda(fecha) : "Semana del " + fechaCorta(lunesDe(fecha));
@@ -142,15 +196,16 @@ async function cargarPlan() {
 }
 
 async function init() {
-  try { plan = await cargarPlan(); } catch (e) { $("#app").innerHTML = `<section class="card aviso">No pude cargar el plan. Revisá la conexión y recargá.</section>`; return; }
-  hoy = hoyEnZona(plan.config.zonaHoraria);
+  try { planRaw = await cargarPlan(); } catch (e) { $("#app").innerHTML = `<section class="card aviso">No pude cargar el plan. Revisá la conexión y recargá.</section>`; return; }
+  hoy = hoyEnZona(planRaw.config.zonaHoraria);
   leerUrl();
-  $("#pie").textContent = `Club San Carlos · Plantel Superior · plan actualizado al ${fechaCorta(plan.actualizado)} · hora de Buenos Aires`;
-  document.querySelectorAll(".tab").forEach((b) => b.onclick = () => irA(b.dataset.vista, fecha));
-  $("#prev").onclick = () => irA(vista, sumarDias(fecha, vista === "hoy" ? -1 : -7));
-  $("#next").onclick = () => irA(vista, sumarDias(fecha, vista === "hoy" ? 1 : 7));
-  $("#fecha").onchange = (e) => e.target.value && irA(vista, e.target.value);
-  $("#volver").onclick = () => irA(vista, hoy);
+  $("#pie").textContent = `Club San Carlos · Plantel Superior · plan actualizado al ${fechaCorta(planRaw.actualizado)} · hora de Buenos Aires`;
+  document.querySelectorAll(".tab").forEach((b) => b.onclick = () => { if (plan) irA(b.dataset.vista, fecha); });
+  $("#prev").onclick = () => { if (plan) irA(vista, sumarDias(fecha, vista === "hoy" ? -1 : -7)); };
+  $("#next").onclick = () => { if (plan) irA(vista, sumarDias(fecha, vista === "hoy" ? 1 : 7)); };
+  $("#fecha").onchange = (e) => { if (plan && e.target.value) irA(vista, e.target.value); };
+  $("#volver").onclick = () => { if (plan) irA(vista, hoy); };
+  $("#grupo-btn").onclick = () => abrirModal(false);
   $("#app").addEventListener("click", (e) => {
     const s = e.target.closest("[data-sesion]");
     if (s) { try { s.dataset.sesion ? localStorage.setItem(keySesion(fecha), s.dataset.sesion) : localStorage.removeItem(keySesion(fecha)); } catch {} render(); return; }
@@ -164,9 +219,11 @@ async function init() {
   // Si cambia el día con la app abierta (pasa la medianoche), refrescar.
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState !== "visible" || new URLSearchParams(location.search).get("fecha")) return;
-    const h = hoyEnZona(plan.config.zonaHoraria); if (h !== hoy) { const enHoy = fecha === hoy; hoy = h; if (enHoy) fecha = h; render(); }
+    const h = hoyEnZona(planRaw.config.zonaHoraria); if (h !== hoy) { const enHoy = fecha === hoy; hoy = h; if (enHoy) fecha = h; render(); }
   });
-  render();
+  const g = leerGrupo();
+  if (g) aplicarGrupo(g);
+  else { $("#app").innerHTML = ""; abrirModal(true); }
 }
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

@@ -29,15 +29,35 @@ export function fechaLinda(iso, conDia = true) {
 }
 export function fechaCorta(iso) { const d = new Date(aDia(iso) * DAY); return `${d.getUTCDate()}/${d.getUTCMonth() + 1}`; }
 
-// Resuelve "@inicioPlan" o "@inicioPlan+3w" / "+10d".
+// Resuelve "@inicioPlan" / "@inicioPostemporada" o con offset "+3w" / "+10d".
+// planDeGrupo deja inicioPlan = inicioPostemporada del grupo.
 export function resolverFecha(valor, plan) {
   if (!valor) return null;
-  const m = /^@inicioPlan(?:\+(\d+)([wd]))?$/.exec(valor);
+  const m = /^@(?:inicioPlan|inicioPostemporada)(?:\+(\d+)([wd]))?$/.exec(valor);
   if (!m) { aDia(valor); return valor; }
   const base = plan.config.inicioPlan;
+  if (!base) throw new Error("Falta inicioPlan (¿llamaste a planDeGrupo?)");
   if (!m[1]) return base;
   return sumarDias(base, (+m[1]) * (m[2] === "w" ? 7 : 1));
 }
+
+// Plan visto por un grupo: filtra fases y resuelve el inicio de la postemporada.
+// No muta el plan original.
+export function planDeGrupo(plan, grupoId) {
+  const g = plan.config && plan.config.grupos && plan.config.grupos[grupoId];
+  if (!g || !g.inicioPostemporada) throw new Error("Grupo desconocido: " + grupoId);
+  const fases = plan.fases
+    .filter((f) => !f.grupos || f.grupos.includes(grupoId))
+    .map((f) => {
+      const extra = (f.aConfirmarPorGrupo && f.aConfirmarPorGrupo[grupoId]) || [];
+      const { aConfirmarPorGrupo, grupos, ...rest } = f;
+      return { ...rest, aConfirmar: [...(f.aConfirmar || []), ...extra] };
+    });
+  return { ...plan, config: { ...plan.config, inicioPlan: g.inicioPostemporada, grupo: g }, fases };
+}
+
+export function idsGrupo(plan) { return Object.keys((plan.config && plan.config.grupos) || {}); }
+
 
 export function fasesOrdenadas(plan) {
   return plan.fases
@@ -84,7 +104,8 @@ function campoDe(fase, semanaFase, dia, plan, especial) {
 }
 
 // Todo lo que corresponde a una fecha.
-export function diaDelPlan(iso, plan) {
+export function diaDelPlan(iso, plan, grupoId) {
+  if (grupoId) plan = planDeGrupo(plan, grupoId);
   const { fase, siguiente } = faseDe(iso, plan);
   const dia = diaSemana(iso);
   const base = { fecha: iso, dia, semanaPlan: semanaRelativa(iso, plan.config.inicioPlan), siguiente };
@@ -112,7 +133,8 @@ export function conEleccion(d, id) {
   return { ...d, sesion: { id, ...d.fase.sesiones[id] }, sugerida: false, elegida: true };
 }
 
-export function semanaDelPlan(iso, plan) {
+export function semanaDelPlan(iso, plan, grupoId) {
+  if (grupoId) plan = planDeGrupo(plan, grupoId);
   const lun = lunesDe(iso);
   return Array.from({ length: 7 }, (_, i) => diaDelPlan(sumarDias(lun, i), plan));
 }
