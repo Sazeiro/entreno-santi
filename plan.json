@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "actualizado": "2026-11-11",
-  "fuente": "Club San Carlos · Planificación física Plantel Superior · Postemporada 2026 / Pretemporada 2027 (PDF del staff, versión actualizada) + Plan Gym Seven San Carlos (recibido 2/11/2026)",
+  "actualizado": "2026-11-19",
+  "fuente": "Ale Labonia (Lapo) · Backs Plantel 2027 Lapo (19/11/2026) + Plan Gym Seven San Carlos (recibido 2/11/2026)",
   "config": {
     "zonaHoraria": "America/Argentina/Buenos_Aires",
     "mensajeDescanso": "Fin de temporada: semanas libres de trabajo físico. Descansen, duerman bien y coman rico.",
-    "notaCalendario": "Calendario orientativo: algunos jugadores se suman después a la postemporada.",
     "grupos": {
       "seven": {
         "id": "seven",
@@ -18,138 +17,7 @@
         "etiqueta": "No Seven"
       }
     },
-    "inicioPlan": "2026-11-09"
-  },
-  "bloques": {
-    "activacion": {
-      "titulo": "Activación y potencia",
-      "lista": [
-        "Potencia (3 x 6 series): escalerita de coordinación (escalerita multidirección).",
-        "Potencia (3 x 6 series): cambios con disco.",
-        "Potencia (3 x 6 series): lanzamientos de balón medicinal.",
-        "Auxiliar 1 (3 x 6 series), en este orden: 1) zona media, 2) tren superior secundario, 3) zona media, 4) tren superior secundario. Ejemplos: inclinado, remo bajo, bíceps, tríceps, vuelos, remo, trapecio, puentes, abdominales, espinales, rotaciones, etc.",
-        "Auxiliar 2 (3 x 6 series), en este orden: 1) zona media, 2) tren inferior secundario, 3) zona media, 4) tren inferior secundario, 5) cuello + press Pallof 20 seg. Ejemplos: subidas, estocadas, puente de glúteos, abdominales reactivos, rotaciones, etc. Cuello: con banda, en banco o con collarín, etc."
-      ],
-      "nota": "Secuencia general: respetá las series y alternativas indicadas en la planificación del staff."
-    }
-  },
-  "campoProgramado": {
-    "p3": {
-      "nombre": "Plan de campo nov-dic (4 semanas, 3 días por semana)",
-      "sesionesPorSemana": 3,
-      "opciones": [
-        {
-          "nombre": "Tempo running",
-          "semanas": [
-            "Tempo running: 20 pasadas x 110 m (ir y volver a 5 + toda la cancha) en 20 seg de trabajo x 30 seg de pausa.",
-            "Tempo running: 10 pasadas x 110 m (ir y volver a 5 + toda la cancha) en 20 seg de trabajo x 20 seg de pausa, más 10 pasadas x 110 m (ir y volver a 5 + toda la cancha) en 20 seg de trabajo x 30 seg de pausa.",
-            "Tempo running: 10 pasadas x 110 m (ir y volver a 5 + toda la cancha) en 20 seg de trabajo x 20 seg de pausa, más 10 pasadas x 110 m (ir y volver a 5 + toda la cancha) en 20 seg de trabajo x 30 seg de pausa. Las 20 pasadas arrancan desde el piso, boca abajo o boca arriba.",
-            "Tempo running: 10 pasadas x 110 m (ir y volver a 5 + toda la cancha) en 20 seg de trabajo x 20 seg de pausa, más 10 pasadas x 110 m (ir y volver a 5 + toda la cancha) en 20 seg de trabajo x 30 seg de pausa. Las 20 pasadas arrancan desde el piso, boca abajo o boca arriba."
-          ]
-        },
-        {
-          "nombre": "Estaciones",
-          "semanas": [
-            "Estaciones de 30 seg de trabajo x 30 seg de pausa durante 20 min (piso/levanto, cuadrupedia, lanzamientos, boxeo con peso, etc.).",
-            "Estaciones de 30 seg de trabajo x 30 seg de pausa durante 20 min (piso/levanto, cuadrupedia, lanzamientos, boxeo con peso, etc.).",
-            "Estaciones de 30 seg de trabajo x 30 seg de pausa durante 25 min (piso/levanto, cuadrupedia, lanzamientos, boxeo con peso, etc.).",
-            "Estaciones de 30 seg de trabajo x 30 seg de pausa durante 25 min (piso/levanto, cuadrupedia, lanzamientos, boxeo con peso, correr, etc.)."
-          ]
-        },
-        {
-          "nombre": "Barrancas",
-          "semanas": [
-            "Subir fuerte y bajar caminando haciendo barrancas. Tenés que sumar 1500 m: si son barrancas de 100 m hacés 15, si son de 50 m hacés 30.",
-            "Subir fuerte y bajar caminando haciendo barrancas. Tenés que sumar 1500 m: si son barrancas de 100 m hacés 15, si son de 50 m hacés 30.",
-            "Subir fuerte y bajar caminando haciendo barrancas. Tenés que sumar 2000 m: si son barrancas de 100 m hacés 20, si son de 50 m hacés 40.",
-            "Subir fuerte y bajar caminando haciendo barrancas. Tenés que sumar 2000 m: si son barrancas de 100 m hacés 20, si son de 50 m hacés 40."
-          ]
-        },
-        {
-          "nombre": "Deporte intenso",
-          "semanas": [
-            "Deporte en forma intensa, al menos 45 min.",
-            "Deporte en forma intensa, al menos 45 min.",
-            "Deporte en forma intensa, al menos 45 min.",
-            "Deporte en forma intensa, al menos 45 min."
-          ]
-        },
-        {
-          "nombre": "Pileta",
-          "semanas": [
-            "Pileta: 3 pasadas de 100 m en el mejor tiempo posible x 3 min de pausa, más 5 bloques de flotación de 30 x 30 seg, más 4 bloques de flotación de 30 x 30 seg sin una mano, más 3 bloques de flotación de 20 x 20 seg sin manos.",
-            "Pileta: 3 pasadas de 100 m en el mejor tiempo posible x 3 min de pausa, más 5 bloques de flotación de 30 x 30 seg, más 4 bloques de flotación de 30 x 30 seg sin una mano, más 3 bloques de flotación de 20 x 20 seg sin manos.",
-            "Pileta: 4 pasadas de 100 m en el mejor tiempo posible x 3 min de pausa, más 5 bloques de flotación de 30 x 30 seg, más 4 bloques de flotación de 30 x 30 seg sin una mano, más 3 bloques de flotación de 20 x 20 seg sin manos.",
-            "Pileta: 4 pasadas de 100 m en el mejor tiempo posible x 3 min de pausa, más 5 bloques de flotación de 30 x 30 seg, más 4 bloques de flotación de 30 x 30 seg sin una mano, más 3 bloques de flotación de 20 x 20 seg sin manos."
-          ]
-        },
-        {
-          "nombre": "Bronco fraccionado",
-          "semanas": [
-            "Bronco fraccionado: 3 series de 4 pasadas saliendo cada 1'40\", macro pausa de 3 min.",
-            "Bronco fraccionado: 3 series de 4 pasadas saliendo cada 1'30\", macro pausa de 2'30\".",
-            "Bronco fraccionado: 2 series de 6 pasadas saliendo cada 1'30\", macro pausa de 3 min.",
-            "Bronco fraccionado: 2 series de 8 pasadas saliendo cada 1'30\", macro pausa de 3 min."
-          ]
-        }
-      ],
-      "nota": "Plan de postemporada: consultá la opción indicada por el staff. Cada día tiene 6 opciones; no repitas opciones."
-    },
-    "p4": {
-      "nombre": "Plan de campo enero (3 semanas, 4 días por semana)",
-      "sesionesPorSemana": 4,
-      "opciones": [
-        {
-          "nombre": "Aceleraciones / tempo",
-          "semanas": [
-            "Trabajo de aceleraciones: 4 bloques de 10 aceleraciones a máxima velocidad. Primeras y segundas líneas 10 m; terceras, medios y centros 15 m; wings y fullback 20 m. Tiempo de trabajo 5 seg x 40 seg, más 3 min de pausa entre bloques.",
-            "Trabajo de aceleraciones: 4 bloques de 10 aceleraciones a máxima velocidad. Primeras y segundas líneas 10 m; terceras, medios y centros 15 m; wings y fullback 20 m. Tiempo de trabajo 5 seg x 40 seg, más 3 min de pausa entre bloques.",
-            "Tempo running: 15 pasadas x 110 m (ir y volver a 5 + toda la cancha) en 20 seg de trabajo x 20 seg de pausa."
-          ]
-        },
-        {
-          "nombre": "Estaciones",
-          "semanas": [
-            "Estaciones de 30 seg de trabajo x 30 seg de pausa durante 30 min (piso/levanto, cuadrupedia, lanzamientos, boxeo con peso, correr, etc.).",
-            "Estaciones de 30 seg de trabajo x 30 seg de pausa durante 30 min (piso/levanto, cuadrupedia, lanzamientos, boxeo con peso, correr, etc.).",
-            "Estaciones de 30 seg de trabajo x 30 seg de pausa durante 20 min (piso/levanto, cuadrupedia, lanzamientos, boxeo con peso, etc.)."
-          ]
-        },
-        {
-          "nombre": "Pasadas / fartlek",
-          "semanas": [
-            "10 pasadas de 300 m: primeras y segundas en 1'20\", terceras y backs en 1'10\". La pausa es de 1 min.",
-            "7 pasadas de 600 m: primeras y segundas en 2'30\", terceras y backs en 2'15\". La pausa es de 1 min.",
-            "Fartlek: 3 bloques de 7 min, con 2 min de pausa entre bloques. Bloque 1: 30 x 30 seg. Bloque 2: 40 x 20 seg. Bloque 3: 30 x 30 seg."
-          ]
-        },
-        {
-          "nombre": "Deporte intenso",
-          "semanas": [
-            "Deporte en forma intensa, al menos 45 min.",
-            "Deporte en forma intensa, al menos 45 min.",
-            "Deporte en forma intensa, al menos 45 min."
-          ]
-        },
-        {
-          "nombre": "Pileta",
-          "semanas": [
-            "Pileta: 10 pasadas de 50 m a máxima intensidad x 1'30\" de pausa.",
-            "Pileta: 14 pasadas de 50 m a máxima intensidad x 1'30\" de pausa.",
-            "Pileta: 3 pasadas de 100 m en el mejor tiempo posible x 3 min de pausa, más 5 bloques de flotación de 30 x 30 seg, más 4 bloques de flotación de 30 x 30 seg sin una mano, más 3 bloques de flotación de 20 x 20 seg sin manos."
-          ]
-        },
-        {
-          "nombre": "Bronco fraccionado",
-          "semanas": [
-            "Bronco fraccionado: 2 series de 5 pasadas saliendo cada 1'20\", macro pausa de 3 min.",
-            "Bronco fraccionado: 10 pasadas saliendo cada 1'30\".",
-            "Deporte en forma intensa, al menos 45 min."
-          ]
-        }
-      ],
-      "nota": "Plan de postemporada: consultá la opción indicada por el staff. Cada día tiene 6 opciones; no repitas opciones."
-    }
+    "inicioPlan": "2026-11-23"
   },
   "fases": [
     {
@@ -157,7 +25,7 @@
       "nombre": "Descanso",
       "tipo": "descanso",
       "inicio": "2026-10-26",
-      "descripcion": "Semanas libres de trabajo físico para el plantel."
+      "descripcion": "Semanas libres de trabajo físico para el plantel, antes de PLAN BACKS."
     },
     {
       "id": "seven",
@@ -451,449 +319,355 @@
       "nombre": "Después del Seven",
       "tipo": "descanso",
       "inicio": "2026-11-22",
-      "descripcion": "Día libre después del Seven.",
-      "mensaje": "Después del Seven te sumás a la postemporada. Mientras tanto, descanso y recuperación.",
+      "descripcion": "Día libre después del Seven, antes de PLAN BACKS.",
+      "mensaje": "Después del Seven arranca PLAN BACKS. Mientras tanto, descanso y recuperación.",
       "grupos": [
         "seven"
       ],
       "hasta": "2026-11-22"
     },
     {
-      "id": "fuerza",
-      "nombre": "Fuerza",
+      "id": "backs",
+      "nombre": "PLAN BACKS",
       "tipo": "entrenamiento",
-      "inicio": "@inicioPlan",
-      "descripcion": "Postemporada: 4 días de gimnasio por semana + campo. Dura 8 semanas (9/11/2026 al 3/1/2027). El grupo Seven se suma el 23/11, en la semana 3.",
-      "descansoSeries": "Descanso entre series: pecho, espalda y piernas 120 seg; hombros, bíceps y tríceps 90 seg.",
-      "aConfirmar": [
-        "Qué día de la semana va cada sesión (por defecto: Día 1 lunes, Día 2 martes, Día 3 jueves, Día 4 viernes).",
-        "Semanas 5 a 8: se repite el plan de campo de 4 semanas desde la semana 1 (el plan tiene solo 4 semanas; a confirmar con el staff)."
-      ],
+      "inicio": "2026-11-23",
+      "descripcion": "Plan Backs San Carlos (Ale Labonia / Lapo): fuerza, potencia y rendimiento. Semana tipo de lunes a viernes; sábado y domingo descanso.",
+      "nota": "Todos los bloques: 3×6. Cargas altas (que la 6ª cueste). Descanso 1–2 min entre ejercicios.",
       "semanaTipo": {
-        "lun": "D1",
-        "mar": "D2",
-        "mie": null,
-        "jue": "D3",
-        "vie": "D4",
+        "lun": "Lun",
+        "mar": "Mar",
+        "mie": "Mie",
+        "jue": "Jue",
+        "vie": "Vie",
         "sab": null,
         "dom": null
       },
-      "diasCampo": [
-        "lun",
-        "mar",
-        "mie",
-        "jue",
-        "vie",
-        "sab"
-      ],
-      "campoProgramado": [
-        {
-          "semanas": [
-            1,
-            4
-          ],
-          "plan": "p3"
-        },
-        {
-          "semanas": [
-            5,
-            8
-          ],
-          "plan": "p3"
-        }
-      ],
       "sesiones": {
-        "D1": {
-          "titulo": "Día 1",
-          "tipoDia": "fuerza+campo",
+        "Lun": {
+          "titulo": "Lunes · Campo Lapo",
+          "tipoDia": "campo-lapo",
+          "etiqueta": "CAMPO LAPO",
+          "nota": "PF en el club con Labonia + gym del plan.",
           "bloques": [
             {
-              "ref": "activacion"
-            },
-            {
-              "titulo": "Gimnasio",
+              "titulo": "Bloque 1",
               "filas": [
                 [
-                  "Plano",
-                  "4 x 6 al 80% 1RM"
+                  "Pecho plano",
+                  "3×6"
                 ],
                 [
-                  "Inclinado",
-                  "4 x 8"
-                ],
-                [
-                  "Flexiones con peso",
-                  "4 x 8"
-                ],
-                [
-                  "Pullover",
-                  "4 x 8"
-                ],
-                [
-                  "Cuello con banda lateral",
-                  "4 x 8 + 20 seg"
-                ],
-                [
-                  "Bíceps con mancuernas",
-                  "4 x 8"
-                ],
-                [
-                  "Puente de glúteo en banco",
-                  "4 x 8"
-                ],
-                [
-                  "Bíceps con barra",
-                  "4 x 15"
+                  "Pecho inclinado mancuerna",
+                  "3×6"
                 ]
               ]
             },
             {
-              "titulo": "Campo del día",
-              "texto": "2 bloques continuos de 12 min con 2 min de pausa: al 60%, de ingoal a ingoal. En uno, sentadillas con disco en la cabeza 10 + 10 seg; en el otro, 30 abdominales + 10 seg."
-            }
-          ]
-        },
-        "D2": {
-          "titulo": "Día 2",
-          "tipoDia": "fuerza+campo",
-          "bloques": [
-            {
-              "ref": "activacion"
-            },
-            {
-              "titulo": "Gimnasio",
+              "titulo": "Bloque 2",
               "filas": [
                 [
-                  "Dominadas",
-                  "4 con peso + 4 sin peso"
+                  "Dorsal remo 1 brazo",
+                  "3×6"
                 ],
                 [
-                  "Remo bajo a un brazo",
-                  "4 x 8"
-                ],
-                [
-                  "Remo alto",
-                  "4 x 8"
-                ],
-                [
-                  "Trapecio",
-                  "4 x 8"
-                ],
-                [
-                  "Vuelos posteriores",
-                  "4 x 8"
-                ],
-                [
-                  "Tríceps en fondos",
-                  "4 x 8"
-                ],
-                [
-                  "Estocadas fijas",
-                  "4 x 8"
-                ],
-                [
-                  "Tríceps francés",
-                  "4 x 15"
+                  "Pecho inclinado",
+                  "3×6"
                 ]
               ]
             },
             {
-              "titulo": "Campo del día",
-              "texto": "Estocadas lento caminando con disco: 3 bloques de 7 min x 3 min de pausa."
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Press hombros barra",
+                  "3×6"
+                ],
+                [
+                  "Bíceps martillo",
+                  "3×6"
+                ],
+                [
+                  "Tríceps polea",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Sentadilla frontal profunda",
+                  "3×6"
+                ],
+                [
+                  "Saltos cajón",
+                  "3×6"
+                ]
+              ]
             }
           ]
         },
-        "D3": {
-          "titulo": "Día 3",
-          "tipoDia": "fuerza+campo",
+        "Mar": {
+          "titulo": "Martes · Campo Lapo",
+          "tipoDia": "campo-lapo",
+          "etiqueta": "CAMPO LAPO",
+          "nota": "PF con Labonia en el club + gym.",
           "bloques": [
             {
-              "ref": "activacion"
-            },
-            {
-              "titulo": "Gimnasio",
+              "titulo": "Bloque 1",
               "filas": [
                 [
-                  "Press de hombros",
-                  "4 x 6"
+                  "Sentadilla búlgara",
+                  "3×6"
                 ],
+                [
+                  "Subida al banco",
+                  "3×6"
+                ],
+                [
+                  "Saltos extensión",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Tirones al mentón",
+                  "3×6"
+                ],
+                [
+                  "Saltos cajón",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Estocada fija con barra",
+                  "3×6"
+                ],
+                [
+                  "Peso muerto hexagonal",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Press con barra frontal",
+                  "3×6"
+                ],
+                [
+                  "Trapecio mancuernas",
+                  "3×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "Mie": {
+          "titulo": "Miércoles · Libre",
+          "tipoDia": "libre",
+          "etiqueta": "LIBRE",
+          "nota": "Entrenamiento personal con plan del club (solo gym).",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Pecho plano",
+                  "3×6"
+                ],
+                [
+                  "Pecho inclinado mancuerna",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Dominadas (banda elástica)",
+                  "3×6"
+                ],
+                [
+                  "Trapecio barra",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Bíceps barra",
+                  "3×6"
+                ],
+                [
+                  "Tríceps francés acostado",
+                  "3×6"
+                ],
+                [
+                  "Press hombros frontal",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
                 [
                   "Vuelos laterales",
-                  "4 x 8"
+                  "3×6"
                 ],
                 [
-                  "Sentadillas",
-                  "4 x 8"
+                  "Dorsal 1 brazo",
+                  "3×6"
                 ],
+                [
+                  "Bíceps martillo",
+                  "3×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "Jue": {
+          "titulo": "Jueves · Campo Lapo",
+          "tipoDia": "campo-lapo",
+          "etiqueta": "CAMPO LAPO",
+          "nota": "PF con Labonia en el club + gym.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Tirones mentón desde suelo",
+                  "3×6"
+                ],
+                [
+                  "Press muerto",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Sentadilla detrás profunda",
+                  "3×6"
+                ],
+                [
+                  "Saltos largos",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Puente glúteo",
+                  "3×6"
+                ],
+                [
+                  "Subida cajón estabilidad",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Hexagonal",
+                  "3×6"
+                ],
+                [
+                  "Saltos largos",
+                  "3×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "Vie": {
+          "titulo": "Viernes · Pileta recovery",
+          "tipoDia": "pileta-recovery",
+          "etiqueta": "PILETA RECOVERY",
+          "nota": "Gym personal + pileta recovery en el club.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Pecho inclinado mancuernas",
+                  "3×6"
+                ],
+                [
+                  "Pecho",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Remo 1 brazo",
+                  "3×6"
+                ],
+                [
+                  "Bíceps barra",
+                  "3×6"
+                ],
+                [
+                  "Tríceps polea",
+                  "3×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
                 [
                   "Vuelos frontales",
-                  "4 x 8"
+                  "3×6"
                 ],
                 [
-                  "Peso muerto",
-                  "4 x 8"
+                  "Tríceps fondos",
+                  "3×6"
                 ],
                 [
-                  "Tríceps",
-                  "4 x 8"
-                ],
-                [
-                  "Bíceps",
-                  "4 x 8"
-                ],
-                [
-                  "Cuello en banco",
-                  "3 x 30 seg"
+                  "Dorsal olímpica",
+                  "3×6"
                 ]
               ]
             },
             {
-              "titulo": "Campo del día",
-              "texto": "Fibras lentas: 40 seg x 40 seg x 8, con 3 min de pausa, x 2 series."
-            }
-          ]
-        },
-        "D4": {
-          "titulo": "Día 4 · Circuito full body",
-          "tipoDia": "fuerza",
-          "bloques": [
-            {
-              "ref": "activacion"
-            },
-            {
-              "titulo": "Circuito (orden)",
+              "titulo": "Bloque 4",
               "filas": [
                 [
-                  "1. Plano",
-                  "10 reps"
+                  "Trapecio con barra",
+                  "3×6"
                 ],
                 [
-                  "2. Dominada o remo",
-                  "10 reps"
-                ],
-                [
-                  "3. Abdominales",
-                  "30 seg"
-                ],
-                [
-                  "4. Espinales",
-                  "30 seg"
-                ],
-                [
-                  "5. Vuelos",
-                  "10 reps"
-                ],
-                [
-                  "6. Remo alto",
-                  "10 reps"
-                ],
-                [
-                  "7. Puente frontal con peso",
-                  "30 seg"
-                ],
-                [
-                  "8. Bíceps",
-                  "10 reps"
-                ],
-                [
-                  "9. Tríceps",
-                  "10 reps"
-                ],
-                [
-                  "10. Correr, bici o soga",
-                  "3 min"
+                  "Dorsal dominada",
+                  "3×6"
                 ]
               ]
             },
             {
-              "titulo": "Cómo se hace",
-              "texto": "Hacé de 4 a 8 vueltas en el menor tiempo posible, con la menor pausa posible entre cada serie. Los ejercicios de fuerza son de 10 reps, los de zona media x 30 seg y el aeróbico x 3 min."
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "hipertrofia",
-      "nombre": "Hipertrofia",
-      "tipo": "entrenamiento",
-      "inicio": "@inicioPlan+8w",
-      "descripcion": "Enero 2027: 3 días de gimnasio por semana, 4 x 12. 4 semanas (4/1 al 31/1).",
-      "descansoSeries": "Descanso entre series: pecho, espalda y piernas 90 seg; hombros, bíceps y tríceps 60 seg.",
-      "aConfirmar": [
-        "Qué día de la semana va cada sesión (por defecto: Día 1 lunes, Día 2 miércoles, Día 3 viernes).",
-        "Semana 4 de enero (25/1 al 31/1): el plan de campo de enero tiene 3 semanas; esa semana queda sin campo, a confirmar con el staff."
-      ],
-      "semanaTipo": {
-        "lun": "D1",
-        "mar": null,
-        "mie": "D2",
-        "jue": null,
-        "vie": "D3",
-        "sab": null,
-        "dom": null
-      },
-      "diasCampo": [
-        "lun",
-        "mar",
-        "mie",
-        "jue",
-        "vie",
-        "sab"
-      ],
-      "campoProgramado": [
-        {
-          "semanas": [
-            1,
-            3
-          ],
-          "plan": "p4"
-        }
-      ],
-      "sesiones": {
-        "D1": {
-          "titulo": "Día 1",
-          "tipoDia": "fuerza+campo",
-          "bloques": [
-            {
-              "ref": "activacion"
-            },
-            {
-              "titulo": "Gimnasio",
-              "filas": [
-                [
-                  "Plano",
-                  "4 x 10-8-8-6"
-                ],
-                [
-                  "Inclinado",
-                  "4 x 12"
-                ],
-                [
-                  "Flexiones con peso",
-                  "4 x 12"
-                ],
-                [
-                  "Pullover",
-                  "4 x 12"
-                ],
-                [
-                  "Cuello con banda lateral",
-                  "4 x 12 + 20 seg"
-                ],
-                [
-                  "Bíceps con mancuernas alternado",
-                  "4 x 12"
-                ],
-                [
-                  "Puente de glúteo en banco",
-                  "4 x 12"
-                ],
-                [
-                  "Bíceps con barra",
-                  "4 x 15"
-                ]
-              ]
-            },
-            {
-              "titulo": "Campo del día",
-              "texto": "Cambios de ritmo 25 min: 40 seg de trote x 20 seg más rápido, + 10 min de zona media."
-            }
-          ]
-        },
-        "D2": {
-          "titulo": "Día 2",
-          "tipoDia": "fuerza+campo",
-          "bloques": [
-            {
-              "ref": "activacion"
-            },
-            {
-              "titulo": "Gimnasio",
-              "filas": [
-                [
-                  "Dominadas con peso",
-                  "4 x 10-8-8-6"
-                ],
-                [
-                  "Remo bajo a un brazo",
-                  "4 x 12"
-                ],
-                [
-                  "Remo alto",
-                  "4 x 12"
-                ],
-                [
-                  "Trapecio",
-                  "4 x 12"
-                ],
-                [
-                  "Vuelos posteriores",
-                  "4 x 12"
-                ],
-                [
-                  "Tríceps en fondos",
-                  "4 x 12"
-                ],
-                [
-                  "Estocadas fijas",
-                  "4 x 12"
-                ],
-                [
-                  "Tríceps francés",
-                  "4 x 15"
-                ]
-              ]
-            },
-            {
-              "titulo": "Campo del día",
-              "texto": "Estocadas lento caminando con disco: 3 bloques de 7 min x 3 min de pausa."
-            }
-          ]
-        },
-        "D3": {
-          "titulo": "Día 3",
-          "tipoDia": "fuerza",
-          "bloques": [
-            {
-              "ref": "activacion"
-            },
-            {
-              "titulo": "Gimnasio",
-              "filas": [
-                [
-                  "Press de hombros",
-                  "4 x 12"
-                ],
-                [
-                  "Vuelos laterales",
-                  "4 x 12"
-                ],
-                [
-                  "Sentadillas",
-                  "4 x 12"
-                ],
-                [
-                  "Vuelos frontales",
-                  "4 x 12"
-                ],
-                [
-                  "Peso muerto",
-                  "4 x 12"
-                ],
-                [
-                  "Tríceps",
-                  "4 x 12"
-                ],
-                [
-                  "Bíceps",
-                  "4 x 12"
-                ],
-                [
-                  "Cuello en banco",
-                  "3 x 30 seg"
-                ]
-              ]
+              "titulo": "Pileta",
+              "texto": "3 bloques de 7 largos, 25 s entre largos, 2 min entre bloques."
             }
           ]
         }

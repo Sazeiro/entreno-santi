@@ -70,6 +70,7 @@ function cabecera(d) {
   if (d.fase) chips.push(`<span class="chip acc">${esc(d.fase.nombre)}</span>`);
   if (d.tipo === "entrenamiento") chips.push(`<span class="chip">Semana ${d.semanaFase} de la fase</span>`);
   if (d.semanaPlan >= 1 && d.tipo !== "descanso" && !d.fase?.selectorManual) chips.push(`<span class="chip">Semana ${d.semanaPlan} del plan</span>`);
+  if (d.sesion && d.sesion.etiqueta) chips.push(`<span class="chip">${esc(d.sesion.etiqueta)}</span>`);
   if (d.especial && d.especial.nombre) chips.push(`<span class="chip">${esc(d.especial.nombre)}</span>`);
   const titulo = d.fecha === hoy ? "Hoy" : DIAS_LARGO[d.dia];
   return `<section class="card hero"><h1>${titulo}</h1><div class="sub">${fechaLinda(d.fecha)}</div><div class="chips">${chips.join("")}</div></section>`;
@@ -103,7 +104,7 @@ function vistaDia(d) {
     h += `<section class="card"><p class="big">Día libre</p><p>Hoy no hay sesión sugerida. Si querés entrenar, <b>elegí tu sesión</b> abajo.</p></section>` + selectorSesion(d);
   } else if (d.sesion) {
     h += selectorSesion(d);
-    h += `<section class="card"><p class="big">🏋️ ${esc(d.sesion.titulo)}</p>${d.sugerida ? `<p class="nota">Sesión sugerida para hoy (día <span class="aconf">a confirmar</span>).</p>` : ""}${d.fase.descansoSeries ? `<p class="nota">${txt(d.fase.descansoSeries)}</p>` : ""}</section>`;
+    h += `<section class="card"><p class="big">🏋️ ${esc(d.sesion.titulo)}</p>${d.sugerida ? `<p class="nota">Sesión sugerida para hoy (día <span class="aconf">a confirmar</span>).</p>` : ""}${d.sesion.nota ? `<p class="nota">${txt(d.sesion.nota)}</p>` : ""}${d.fase.nota || d.fase.descansoSeries ? `<p class="nota">${txt(d.fase.nota || d.fase.descansoSeries)}</p>` : ""}</section>`;
     h += (d.sesion.bloques || []).map(bloque).join("");
   } else {
     h += `<section class="card"><p class="big">Sin gimnasio hoy</p><p>${d.campo ? "Si te toca, aprovechá para una sesión de campo." : "Descanso / recuperación."}</p></section>`;
@@ -122,7 +123,7 @@ function vistaSemana() {
     if (d.tipo === "descanso") s = "Descanso";
     else if (d.tipo !== "entrenamiento") s = esc(d.fase.nombre) + " · a definir";
     else if (d.fase.selectorManual) s = d.sesion ? "🏋️ " + esc(d.sesion.titulo) + (d.sugerida ? ' · sugerido, <span class="aconf">a confirmar</span>' : " · elegida") : "Día libre · elegí tu sesión";
-    else s = (d.sesion ? "🏋️ " + esc(d.sesion.titulo) : "Sin gimnasio") + (d.campo && !d.campo.aConfirmar ? " · 🏃 campo opcional" : "");
+    else s = d.sesion ? "🏋️ " + esc(d.sesion.titulo) : "Descanso";
   return `<button class="sem-dia${d.fecha === hoy ? " hoy" : ""}" data-ir="${d.fecha}"><div class="d">${DIAS_LARGO[d.dia]} ${fechaCorta(d.fecha)}${d.fecha === hoy ? " · hoy" : ""}</div><div class="s">${s}</div></button>`;
   }).join("");
   const c = dias.find((d) => d.campo && !d.campo.aConfirmar);
@@ -167,8 +168,8 @@ function abrirModal(obligatorio) {
     <h2 id="modal-titulo">¿Jugás Seven?</h2>
     <p>Para mostrarte el plan que te toca, decinos si estás en el grupo que juega el Seven.</p>
     <div class="ops">
-      <button class="op si" data-grupo="seven" ${actual === "seven" ? "aria-current='true'" : ""}>Sí, juego el Seven<small>Gym Seven hasta el 21/11; el 23/11 te sumás en la semana 3</small></button>
-      <button class="op no" data-grupo="no-seven" ${actual === "no-seven" ? "aria-current='true'" : ""}>No, no juego el Seven<small>Postemporada desde el 9/11</small></button>
+      <button class="op si" data-grupo="seven" ${actual === "seven" ? "aria-current='true'" : ""}>Sí, juego el Seven<small>Gym Seven hasta el 21/11; el 23/11 arranca PLAN BACKS</small></button>
+      <button class="op no" data-grupo="no-seven" ${actual === "no-seven" ? "aria-current='true'" : ""}>No, no juego el Seven<small>PLAN BACKS desde el 23/11</small></button>
     </div>
     ${obligatorio ? "" : `<button class="link cancelar" type="button">Dejar como está</button>`}
   </div>`;
