@@ -40,22 +40,48 @@ export function resolverFecha(valor, plan) {
   return sumarDias(base, (+m[1]) * (m[2] === "w" ? 7 : 1));
 }
 
-// Plan visto por un grupo: filtra fases con "grupos" (ej. Seven tapa a Fuerza del 2/11 al 22/11).
-// El calendario de postemporada es el mismo para todos. No muta el plan original.
-export function planDeGrupo(plan, grupoId) {
-  const g = plan.config && plan.config.grupos && plan.config.grupos[grupoId];
-  if (!g) throw new Error("Grupo desconocido: " + grupoId);
+// Contexto de vista: { grupo: "seven"|"no-seven", posicion: "forward"|"back" }.
+// También acepta un id suelto ("seven", "forward", …).
+export function contextoDe(plan, ctx) {
+  if (ctx == null || ctx === "") return {};
+  if (typeof ctx === "string") {
+    if (plan.config.posiciones && plan.config.posiciones[ctx]) return { posicion: ctx };
+    if (plan.config.grupos && plan.config.grupos[ctx]) return { grupo: ctx };
+    throw new Error("Grupo o puesto desconocido: " + ctx);
+  }
+  return { grupo: ctx.grupo || undefined, posicion: ctx.posicion || undefined };
+}
+
+// Filtra fases por grupos (Seven hasta el 21/11) y por puesto (PLAN BACKS / FORWARDS).
+// No muta el plan original.
+export function planDeGrupo(plan, ctx) {
+  const c = contextoDe(plan, ctx);
+  if (typeof ctx === "string" && !c.grupo && !c.posicion) throw new Error("Grupo o puesto desconocido: " + ctx);
   const fases = plan.fases
-    .filter((f) => !f.grupos || f.grupos.includes(grupoId))
+    .filter((f) => {
+      if (f.grupos && (!c.grupo || !f.grupos.includes(c.grupo))) return false;
+      if (f.posiciones && (!c.posicion || !f.posiciones.includes(c.posicion))) return false;
+      return true;
+    })
     .map((f) => {
-      const extra = (f.aConfirmarPorGrupo && f.aConfirmarPorGrupo[grupoId]) || [];
-      const { aConfirmarPorGrupo, grupos, ...rest } = f;
-      return { ...rest, aConfirmar: [...(f.aConfirmar || []), ...extra] };
+      const extraG = (f.aConfirmarPorGrupo && c.grupo && f.aConfirmarPorGrupo[c.grupo]) || [];
+      const extraP = (f.aConfirmarPorPuesto && c.posicion && f.aConfirmarPorPuesto[c.posicion]) || [];
+      const { aConfirmarPorGrupo, aConfirmarPorPuesto, grupos, posiciones, ...rest } = f;
+      return { ...rest, aConfirmar: [...(f.aConfirmar || []), ...extraG, ...extraP] };
     });
-  return { ...plan, config: { ...plan.config, grupo: g }, fases };
+  return {
+    ...plan,
+    config: {
+      ...plan.config,
+      grupo: (c.grupo && plan.config.grupos && plan.config.grupos[c.grupo]) || plan.config.grupo,
+      posicion: (c.posicion && plan.config.posiciones && plan.config.posiciones[c.posicion]) || plan.config.posicion,
+    },
+    fases,
+  };
 }
 
 export function idsGrupo(plan) { return Object.keys((plan.config && plan.config.grupos) || {}); }
+export function idsPosicion(plan) { return Object.keys((plan.config && plan.config.posiciones) || {}); }
 
 
 export function fasesOrdenadas(plan) {
@@ -131,9 +157,11 @@ function campoDe(fase, semanaFase, dia, plan, especial) {
 }
 
 // Todo lo que corresponde a una fecha.
-export function diaDelPlan(iso, plan, grupoId) {
-  if (grupoId) plan = planDeGrupo(plan, grupoId);
-  const { fase, siguiente } = faseDe(iso, plan);
+export function diaDelPlan(iso, plan, ctx) {
+  const c = ctx ? contextoDe(plan, ctx) : (plan.config && { grupo: plan.config.grupo && plan.config.grupo.id, posicion: plan.config.posicion && plan.config.posicion.id }) || {};
+  if (ctx) plan = planDeGrupo(plan, ctx);
+  let { fase, siguiente } = faseDe(iso, plan);
+  siguiente = ajustarProximaPuesto(iso, plan, c, fase, siguiente);
   const dia = diaSemana(iso);
   const base = { fecha: iso, dia, semanaPlan: semanaRelativa(iso, plan.config.inicioPlan), siguiente };
   if (!fase || fase.tipo === "descanso") {
@@ -161,8 +189,20 @@ export function conEleccion(d, id) {
   return { ...d, sesion: { id, ...d.fase.sesiones[id] }, sugerida: false, elegida: true };
 }
 
-export function semanaDelPlan(iso, plan, grupoId) {
-  if (grupoId) plan = planDeGrupo(plan, grupoId);
+export function semanaDelPlan(iso, plan, ctx) {
+  if (ctx) plan = planDeGrupo(plan, ctx);
   const lun = lunesDe(iso);
   return Array.from({ length: 7 }, (_, i) => diaDelPlan(sumarDias(lun, i), plan));
+}
+
+// Si todavía no eligió puesto, el countdown de un descanso apunta a ambos planes
+// (no se salta a la pretemporada ni a otra fase de descanso).
+function ajustarProximaPuesto(iso, plan, c, fase, siguiente) {
+  if (c && c.posicion) return siguiente;
+  if (fase && fase.tipo && fase.tipo !== "descanso") return siguiente;
+  const inicio = plan.config && plan.config.inicioPlan;
+  if (!inicio || aDia(inicio) <= aDia(iso)) return siguiente;
+  if (!plan.config.posiciones) return siguiente;
+  if (siguiente && aDia(siguiente.inicioIso) === aDia(inicio) && siguiente.tipo !== "descanso") return siguiente;
+  return { id: "puesto", nombre: "PLAN BACKS / PLAN FORWARDS", inicioIso: inicio, inicio };
 }

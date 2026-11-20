@@ -5,8 +5,13 @@ const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const txt = (t) => esc(t).replace(/(a confirmar)/gi, '<span class="aconf">$1</span>');
 
 const KEY_GRUPO = "entreno:grupo";
+const KEY_PUESTO = "entreno:posicion";
 
-let planRaw, plan, grupo, hoy, fecha, vista = "hoy";
+let planRaw, plan, grupo, posicion, hoy, fecha, vista = "hoy";
+
+const cortePuesto = () => (planRaw && planRaw.config && planRaw.config.modalPuestoDesde) || "2026-11-22";
+const pidePuesto = () => hoy >= cortePuesto();
+
 
 function leerUrl() {
   const q = new URLSearchParams(location.search);
@@ -82,6 +87,12 @@ function textoArranque(d) {
   return `${nombre}${sem} arranca el <b>${fechaLinda(d.inicioPlan)}</b> (en ${d.faltan} día${d.faltan === 1 ? "" : "s"}).`;
 }
 
+function avisoVigencia(d) {
+  const a = d && d.fase && d.fase.avisoVigencia;
+  if (!a || !a.desde || d.fecha < a.desde) return "";
+  return `<section class="card aviso"><b>${txt(a.texto)}</b></section>`;
+}
+
 function avisoCalendario(d) {
   // Solo en la postemporada (fases que cuelgan de inicioPlan) o el descanso previo a ella.
   const f = d && (d.tipo === "descanso" ? d.proxima : d.fase);
@@ -99,7 +110,7 @@ function vistaDia(d) {
   if (d.tipo !== "entrenamiento") {
     return h + `<section class="card"><p class="big">📋 ${esc(d.fase.nombre)}</p><p>${txt(d.fase.descripcion || "Plan a definir.")}</p><p>Plan <span class="aconf">a confirmar</span>: cuando llegue el plan nuevo del club se carga acá.</p></section>`;
   }
-  h += avisoCalendario(d);
+  h += avisoCalendario(d) + avisoVigencia(d);
   if (d.fase.selectorManual && !d.sesion) {
     h += `<section class="card"><p class="big">Día libre</p><p>Hoy no hay sesión sugerida. Si querés entrenar, <b>elegí tu sesión</b> abajo.</p></section>` + selectorSesion(d);
   } else if (d.sesion) {
@@ -129,7 +140,7 @@ function vistaSemana() {
   const c = dias.find((d) => d.campo && !d.campo.aConfirmar);
   if (c) h += `<section class="card"><h2>🏃 Campo de la semana</h2><p class="nota">${esc(c.campo.nombre)} · semana ${c.campo.semanaPlan}: elegí ${c.campo.sesionesPorSemana} opciones distintas.</p><ol>${c.campo.opciones.map((o) => `<li>${txt(o.texto)}</li>`).join("")}</ol></section>`;
   if (dias[0].fase && dias[0].fase.selectorManual) h += `<section class="card"><p class="nota">${txt(dias[0].fase.notaSugerencia || "")} Sin campo programado.</p></section>`;
-  return h + (dias.map(avisoCalendario).find(Boolean) || "");
+  return h + (dias.map(avisoCalendario).find(Boolean) || "") + (dias.map(avisoVigencia).find(Boolean) || "");
 }
 
 function leerGrupo() {
@@ -138,15 +149,29 @@ function leerGrupo() {
     return planRaw.config.grupos && planRaw.config.grupos[id] ? id : null;
   } catch { return null; }
 }
+function leerPuesto() {
+  try {
+    const id = localStorage.getItem(KEY_PUESTO);
+    return planRaw.config.posiciones && planRaw.config.posiciones[id] ? id : null;
+  } catch { return null; }
+}
 
-function aplicarGrupo(id) {
-  grupo = id;
-  plan = planDeGrupo(planRaw, id);
+function aplicarContexto() {
+  plan = planDeGrupo(planRaw, { grupo, posicion });
   const btn = $("#grupo-btn");
-  const et = plan.config.grupo.etiqueta || plan.config.grupo.nombre;
-  btn.hidden = false;
-  btn.textContent = `Grupo: ${et} · cambiar`;
-  document.body.dataset.grupo = id;
+  if (pidePuesto()) {
+    if (posicion) {
+      const et = planRaw.config.posiciones[posicion].etiqueta;
+      btn.hidden = false;
+      btn.textContent = `Puesto: ${et} · cambiar`;
+    } else btn.hidden = true;
+  } else if (grupo) {
+    const et = planRaw.config.grupos[grupo].etiqueta;
+    btn.hidden = false;
+    btn.textContent = `Grupo: ${et} · cambiar`;
+  } else btn.hidden = true;
+  if (grupo) document.body.dataset.grupo = grupo; else delete document.body.dataset.grupo;
+  if (posicion) document.body.dataset.posicion = posicion; else delete document.body.dataset.posicion;
   render();
 }
 
@@ -158,31 +183,64 @@ function cerrarModal() {
 }
 
 function abrirModal(obligatorio) {
+  if (pidePuesto()) abrirModalPuesto(obligatorio);
+  else abrirModalSeven(obligatorio);
+}
+
+function pintarModal(titulo, texto, botones, obligatorio, focusSel) {
   const el = $("#modal");
-  const g = planRaw.config.grupos;
-  const actual = grupo;
   el.hidden = false;
   document.body.classList.add("con-modal");
   el.innerHTML = `<div class="caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
     <img src="icons/escudo.png" alt="" width="48" height="58">
-    <h2 id="modal-titulo">¿Jugás Seven?</h2>
-    <p>Para mostrarte el plan que te toca, decinos si estás en el grupo que juega el Seven.</p>
-    <div class="ops">
-      <button class="op si" data-grupo="seven" ${actual === "seven" ? "aria-current='true'" : ""}>Sí, juego el Seven<small>Gym Seven hasta el 21/11; el 23/11 arranca PLAN BACKS</small></button>
-      <button class="op no" data-grupo="no-seven" ${actual === "no-seven" ? "aria-current='true'" : ""}>No, no juego el Seven<small>PLAN BACKS desde el 23/11</small></button>
-    </div>
+    <h2 id="modal-titulo">${titulo}</h2>
+    <p>${texto}</p>
+    <div class="ops">${botones}</div>
     ${obligatorio ? "" : `<button class="link cancelar" type="button">Dejar como está</button>`}
   </div>`;
-  el.querySelectorAll("[data-grupo]").forEach((b) => {
+  const cancel = el.querySelector(".cancelar");
+  if (cancel) cancel.onclick = cerrarModal;
+  (el.querySelector(focusSel) || el).focus();
+}
+
+function abrirModalSeven(obligatorio) {
+  const actual = grupo;
+  pintarModal(
+    "¿Jugás Seven?",
+    "Para mostrarte el plan que te toca, decinos si estás en el grupo que juega el Seven.",
+    `<button class="op si" data-grupo="seven" ${actual === "seven" ? "aria-current='true'" : ""}>Sí, juego el Seven<small>Gym Seven hasta el 21/11; desde el 22/11 elegís si sos forward o back</small></button>
+      <button class="op no" data-grupo="no-seven" ${actual === "no-seven" ? "aria-current='true'" : ""}>No, no juego el Seven<small>Desde el 22/11 elegís si sos forward o back</small></button>`,
+    obligatorio,
+    "[data-grupo]",
+  );
+  $("#modal").querySelectorAll("[data-grupo]").forEach((b) => {
     b.onclick = () => {
       try { localStorage.setItem(KEY_GRUPO, b.dataset.grupo); } catch {}
-      aplicarGrupo(b.dataset.grupo);
+      grupo = b.dataset.grupo;
+      aplicarContexto();
       cerrarModal();
     };
   });
-  const cancel = el.querySelector(".cancelar");
-  if (cancel) cancel.onclick = cerrarModal;
-  (el.querySelector("[data-grupo]") || el).focus();
+}
+
+function abrirModalPuesto(obligatorio) {
+  const actual = posicion;
+  pintarModal(
+    "¿Sos forward o back?",
+    "Para mostrarte el plan que te toca, decinos tu puesto.",
+    `<button class="op si" data-posicion="forward" ${actual === "forward" ? "aria-current='true'" : ""}>Forward<small>PLAN FORWARDS desde el 23/11</small></button>
+      <button class="op no" data-posicion="back" ${actual === "back" ? "aria-current='true'" : ""}>Back<small>PLAN BACKS desde el 23/11</small></button>`,
+    obligatorio,
+    "[data-posicion]",
+  );
+  $("#modal").querySelectorAll("[data-posicion]").forEach((b) => {
+    b.onclick = () => {
+      try { localStorage.setItem(KEY_PUESTO, b.dataset.posicion); } catch {}
+      posicion = b.dataset.posicion;
+      aplicarContexto();
+      cerrarModal();
+    };
+  });
 }
 
 function render() {
@@ -228,9 +286,13 @@ async function init() {
     if (document.visibilityState !== "visible" || new URLSearchParams(location.search).get("fecha")) return;
     const h = hoyEnZona(planRaw.config.zonaHoraria); if (h !== hoy) { const enHoy = fecha === hoy; hoy = h; if (enHoy) fecha = h; render(); }
   });
-  const g = leerGrupo();
-  if (g) aplicarGrupo(g);
-  else { $("#app").innerHTML = ""; abrirModal(true); }
+  grupo = leerGrupo();
+  posicion = leerPuesto();
+  if (pidePuesto()) {
+    if (posicion) aplicarContexto();
+    else { $("#app").innerHTML = ""; abrirModalPuesto(true); }
+  } else if (grupo) aplicarContexto();
+  else { $("#app").innerHTML = ""; abrirModalSeven(true); }
 }
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

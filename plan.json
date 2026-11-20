@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "actualizado": "2026-11-19",
-  "fuente": "Ale Labonia (Lapo) · Backs Plantel 2027 Lapo (19/11/2026) + Plan Gym Seven San Carlos (recibido 2/11/2026)",
+  "actualizado": "2026-11-20",
+  "fuente": "Ale Labonia (Lapo) · PLAN FORWARDS y PLAN BACKS · Backs Plantel 2027 Lapo (19–20/11/2026) + Plan Gym Seven San Carlos (recibido 2/11/2026)",
   "config": {
     "zonaHoraria": "America/Argentina/Buenos_Aires",
     "mensajeDescanso": "Fin de temporada: semanas libres de trabajo físico. Descansen, duerman bien y coman rico.",
@@ -17,7 +17,20 @@
         "etiqueta": "No Seven"
       }
     },
-    "inicioPlan": "2026-11-23"
+    "inicioPlan": "2026-11-23",
+    "modalPuestoDesde": "2026-11-22",
+    "posiciones": {
+      "forward": {
+        "id": "forward",
+        "nombre": "Forward",
+        "etiqueta": "Forward"
+      },
+      "back": {
+        "id": "back",
+        "nombre": "Back",
+        "etiqueta": "Back"
+      }
+    }
   },
   "fases": [
     {
@@ -25,7 +38,7 @@
       "nombre": "Descanso",
       "tipo": "descanso",
       "inicio": "2026-10-26",
-      "descripcion": "Semanas libres de trabajo físico para el plantel, antes de PLAN BACKS."
+      "descripcion": "Semanas libres de trabajo físico para el plantel, antes del plan por puesto."
     },
     {
       "id": "seven",
@@ -319,12 +332,364 @@
       "nombre": "Después del Seven",
       "tipo": "descanso",
       "inicio": "2026-11-22",
-      "descripcion": "Día libre después del Seven, antes de PLAN BACKS.",
-      "mensaje": "Después del Seven arranca PLAN BACKS. Mientras tanto, descanso y recuperación.",
+      "descripcion": "Día libre después del Seven, antes del plan por puesto.",
+      "mensaje": "Después del Seven arranca el plan de tu puesto (PLAN BACKS o PLAN FORWARDS). Mientras tanto, descanso y recuperación.",
       "grupos": [
         "seven"
       ],
       "hasta": "2026-11-22"
+    },
+    {
+      "id": "forwards",
+      "nombre": "PLAN FORWARDS",
+      "tipo": "entrenamiento",
+      "inicio": "2026-11-23",
+      "posiciones": [
+        "forward"
+      ],
+      "descripcion": "Plan Forwards San Carlos (Ale Labonia / Lapo): fuerza, potencia y rendimiento. Semana tipo de lunes a viernes; sábado y domingo descanso.",
+      "avisoVigencia": {
+        "desde": "2026-12-23",
+        "texto": "Plan vigente hasta el 22/12, a confirmar si sigue"
+      },
+      "aConfirmar": [
+        "Plan vigente hasta el 22/12, a confirmar si sigue"
+      ],
+      "semanaTipo": {
+        "lun": "Lun",
+        "mar": "Mar",
+        "mie": "Mie",
+        "jue": "Jue",
+        "vie": "Vie",
+        "sab": null,
+        "dom": null
+      },
+      "sesiones": {
+        "Lun": {
+          "titulo": "Lunes · Campo Lapo",
+          "tipoDia": "campo-lapo",
+          "etiqueta": "CAMPO LAPO",
+          "nota": "Todos los bloques: 4×6.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Pecho plano",
+                  "4×6"
+                ],
+                [
+                  "Pecho inclinado mancuerna",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Dorsal remo 1 brazo",
+                  "4×6"
+                ],
+                [
+                  "Pecho inclinado",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Press hombros barra",
+                  "4×6"
+                ],
+                [
+                  "Bíceps martillo",
+                  "4×6"
+                ],
+                [
+                  "Tríceps polea",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Sentadilla frontal profunda",
+                  "4×6"
+                ],
+                [
+                  "Saltos cajón",
+                  "4×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "Mar": {
+          "titulo": "Martes · Campo Lapo",
+          "tipoDia": "campo-lapo",
+          "etiqueta": "CAMPO LAPO",
+          "nota": "Todos los bloques: 4×6.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Sentadilla búlgara",
+                  "4×6"
+                ],
+                [
+                  "Subida al banco",
+                  "4×6"
+                ],
+                [
+                  "Saltos extensión",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Tirones al mentón",
+                  "4×6"
+                ],
+                [
+                  "Saltos cajón 6",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Estocada fija con barra",
+                  "4×6"
+                ],
+                [
+                  "Peso muerto hexagonal",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Press con barra frontal",
+                  "4×6"
+                ],
+                [
+                  "Trapecio mancuernas",
+                  "4×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "Mie": {
+          "titulo": "Miércoles · Libre",
+          "tipoDia": "libre",
+          "etiqueta": "LIBRE",
+          "nota": "Todos los bloques: 4×5.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Pecho plano",
+                  "4×5"
+                ],
+                [
+                  "Pecho inclinado mancuerna",
+                  "4×5"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Dominadas (banda elástica)",
+                  "4×5"
+                ],
+                [
+                  "Trapecio barra",
+                  "4×5"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Bíceps barra",
+                  "4×5"
+                ],
+                [
+                  "Tríceps francés acostado",
+                  "4×5"
+                ],
+                [
+                  "Press hombros frontal",
+                  "4×5"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Vuelos laterales",
+                  "4×5"
+                ],
+                [
+                  "Dorsal 1 brazo",
+                  "4×5"
+                ],
+                [
+                  "Bíceps martillo",
+                  "4×5"
+                ]
+              ]
+            }
+          ]
+        },
+        "Jue": {
+          "titulo": "Jueves · Campo Lapo",
+          "tipoDia": "campo-lapo",
+          "etiqueta": "CAMPO LAPO",
+          "nota": "Todos los bloques: 4×6.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Tirones mentón desde suelo",
+                  "4×6"
+                ],
+                [
+                  "Press muerto",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Sentadilla detrás profunda",
+                  "4×6"
+                ],
+                [
+                  "Saltos largos",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Puente glúteo",
+                  "4×6"
+                ],
+                [
+                  "Subida cajón estabilidad",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Hexagonal",
+                  "4×6"
+                ],
+                [
+                  "Salto largos (6)",
+                  "4×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "Vie": {
+          "titulo": "Viernes · Pileta recovery",
+          "tipoDia": "pileta-recovery",
+          "etiqueta": "PILETA RECOVERY",
+          "nota": "Todos los bloques: 4×8. Detalle de pileta: a confirmar",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Pecho inclinado mancuernas",
+                  "4×8"
+                ],
+                [
+                  "Pecho",
+                  "4×8"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Remo 1 brazo",
+                  "4×8"
+                ],
+                [
+                  "Bíceps barra",
+                  "4×8"
+                ],
+                [
+                  "Tríceps polea",
+                  "4×8"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Vuelos frontales",
+                  "4×8"
+                ],
+                [
+                  "Tríceps fondos",
+                  "4×8"
+                ],
+                [
+                  "Dorsal olímpica",
+                  "4×8"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Trapecio con barra",
+                  "4×8"
+                ],
+                [
+                  "Dorsal dominada",
+                  "4×8"
+                ]
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "backs",
@@ -671,7 +1036,17 @@
             }
           ]
         }
-      }
+      },
+      "posiciones": [
+        "back"
+      ],
+      "avisoVigencia": {
+        "desde": "2026-12-23",
+        "texto": "Plan vigente hasta el 22/12, a confirmar si sigue"
+      },
+      "aConfirmar": [
+        "Plan vigente hasta el 22/12, a confirmar si sigue"
+      ]
     },
     {
       "id": "pretemporada-2027",
