@@ -29,15 +29,17 @@ export function fechaLinda(iso, conDia = true) {
 }
 export function fechaCorta(iso) { const d = new Date(aDia(iso) * DAY); return `${d.getUTCDate()}/${d.getUTCMonth() + 1}`; }
 
-// Resuelve "@inicioPlan" o con offset "+3w" / "+10d" (también se acepta el alias @inicioPostemporada).
+// Resuelve "@inicioPlan" / "@inicioBacksGymNuevo" con offset "+3w" / "-1d" (alias @inicioPostemporada → inicioPlan).
 export function resolverFecha(valor, plan) {
   if (!valor) return null;
-  const m = /^@(?:inicioPlan|inicioPostemporada)(?:\+(\d+)([wd]))?$/.exec(valor);
+  const m = /^@(inicioPlan|inicioPostemporada|inicioBacksGymNuevo)(?:([+-])(\d+)([wd]))?$/.exec(valor);
   if (!m) { aDia(valor); return valor; }
-  const base = plan.config.inicioPlan;
-  if (!base) throw new Error("Falta config.inicioPlan");
-  if (!m[1]) return base;
-  return sumarDias(base, (+m[1]) * (m[2] === "w" ? 7 : 1));
+  const key = m[1] === "inicioPostemporada" ? "inicioPlan" : m[1];
+  const base = plan.config[key];
+  if (!base) throw new Error("Falta config." + key);
+  if (!m[2]) return base;
+  const sign = m[2] === "-" ? -1 : 1;
+  return sumarDias(base, sign * (+m[3]) * (m[4] === "w" ? 7 : 1));
 }
 
 // Contexto de vista: { grupo: "seven"|"no-seven", posicion: "forward"|"back" }.

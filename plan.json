@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "actualizado": "2026-11-20",
-  "fuente": "Ale Labonia (Lapo) · PLAN FORWARDS y PLAN BACKS · Backs Plantel 2027 Lapo (19–20/11/2026) + Plan Gym Seven San Carlos (recibido 2/11/2026)",
+  "actualizado": "2026-11-28",
+  "fuente": "Ale Labonia (Lapo) · PLAN FORWARDS y PLAN BACKS · nuevo gym Backs (recibido 28/11/2026) + Backs Plantel 2027 Lapo (19–20/11/2026) + Plan Gym Seven San Carlos (recibido 2/11/2026)",
   "config": {
     "zonaHoraria": "America/Argentina/Buenos_Aires",
     "mensajeDescanso": "Fin de temporada: semanas libres de trabajo físico. Descansen, duerman bien y coman rico.",
@@ -18,6 +18,7 @@
       }
     },
     "inicioPlan": "2026-11-23",
+    "inicioBacksGymNuevo": "2026-11-30",
     "modalPuestoDesde": "2026-11-22",
     "posiciones": {
       "forward": {
@@ -696,6 +697,7 @@
       "nombre": "PLAN BACKS",
       "tipo": "entrenamiento",
       "inicio": "2026-11-23",
+      "hasta": "@inicioBacksGymNuevo-1d",
       "descripcion": "Plan Backs San Carlos (Ale Labonia / Lapo): fuerza, potencia y rendimiento. Semana tipo de lunes a viernes; sábado y domingo descanso.",
       "nota": "Todos los bloques: 3×6. Cargas altas (que la 6ª cueste). Descanso 1–2 min entre ejercicios.",
       "semanaTipo": {
@@ -1047,6 +1049,226 @@
       "aConfirmar": [
         "Plan vigente hasta el 22/12, a confirmar si sigue"
       ]
+    },
+    {
+      "id": "backs-labonia-dic",
+      "nombre": "PLAN BACKS",
+      "tipo": "entrenamiento",
+      "inicio": "@inicioBacksGymNuevo",
+      "posiciones": [
+        "back"
+      ],
+      "descripcion": "Plan Backs San Carlos (Ale Labonia / Lapo, gym nuevo 28/11/2026): fuerza, potencia y rendimiento. Semana tipo de lunes a viernes; sábado y domingo descanso.",
+      "nota": "Pausa 1–2 min entre ejercicios. Carga alta: la última repetición tiene que costar. Diciembre es el mes más importante para poner cargas altas; solo descansamos sábado y domingo.",
+      "avisoVigencia": {
+        "desde": "2026-12-23",
+        "texto": "Plan vigente hasta el 22/12, a confirmar si sigue"
+      },
+      "aConfirmar": [
+        "Plan vigente hasta el 22/12, a confirmar si sigue"
+      ],
+      "semanaTipo": {
+        "lun": "Lun",
+        "mar": "Mar",
+        "mie": "Mie",
+        "jue": "Jue",
+        "vie": "Vie",
+        "sab": null,
+        "dom": null
+      },
+      "sesiones": {
+        "Lun": {
+          "titulo": "Lunes · Campo Lapo",
+          "tipoDia": "campo-lapo",
+          "etiqueta": "CAMPO LAPO",
+          "nota": "PF en el club con Labonia a las 21 h + gym. Todos los bloques: 4×6.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                ["Sentadilla detrás profunda", "4×6"],
+                ["Hexagonal", "4×6"]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                ["Tirones al mentón desde el suelo", "4×6"],
+                ["Remo dorsal con barra", "4×6"]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                ["Press de hombros con barra", "4×6"],
+                ["Bíceps martillo", "4×6"],
+                ["Tríceps en polea o francés", "4×6"]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                ["Remo dorsal a 1 brazo", "4×6"],
+                ["Pecho plano", "4×6"]
+              ]
+            }
+          ]
+        },
+        "Mar": {
+          "titulo": "Martes · Campo Lapo",
+          "tipoDia": "campo-lapo",
+          "etiqueta": "CAMPO LAPO",
+          "nota": "PF en el club con Labonia a las 21 h + gym. Todos los bloques: 4×6.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                ["Sentadilla búlgara", "4×6"],
+                ["Subida al banco lateral", "4×6"],
+                ["Saltos de extensión", "6"]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                ["Peso muerto hexagonal", "4×6"],
+                ["Saltos largos", "4"]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                ["Cargada", "4×6"],
+                ["Pelota contra el suelo", "6"],
+                ["Saltos al cajón", "6"]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                ["Bíceps martillo", "4-4-4"],
+                ["Trapecio con mancuernas", "4×6"],
+                ["Pase de pelota contra la pared", "4×6"]
+              ]
+            }
+          ]
+        },
+        "Mie": {
+          "titulo": "Miércoles · Libre",
+          "tipoDia": "libre",
+          "etiqueta": "LIBRE",
+          "nota": "Entrenamiento personal (solo gym). Todos los bloques: 4×5.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                ["Pecho plano", "4×5"],
+                ["Remo dorsal a 1 brazo", "4×5"]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                ["Dorsal toma bíceps", "4×5"],
+                ["Pecho inclinado", "4×5"]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                ["Camilla de cuádriceps", "4×5"],
+                ["Prensa o sentadilla frontal", "4×5"]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                ["Press de hombros", "4×5"],
+                ["Vuelo lateral", "4×5"],
+                ["Trapecio con barra", "4×5"]
+              ]
+            }
+          ]
+        },
+        "Jue": {
+          "titulo": "Jueves · Campo Lapo",
+          "tipoDia": "campo-lapo",
+          "etiqueta": "CAMPO LAPO",
+          "nota": "PF en el club con Labonia a las 21 h + gym. Todos los bloques: 4×6.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                ["Tirones al mentón desde el suelo", "4×6"],
+                ["Peso muerto", "4×6"]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                ["Sentadilla detrás profunda", "4×6"],
+                ["Saltos largos", "4×6"]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                ["Puente de glúteo", "4×6"],
+                ["Subida al cajón estabilidad", "4×6"]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                ["Hexagonal", "4×6"],
+                ["Saltos largos", "6"]
+              ]
+            }
+          ]
+        },
+        "Vie": {
+          "titulo": "Viernes · Pileta recovery",
+          "tipoDia": "pileta-recovery",
+          "etiqueta": "PILETA RECOVERY",
+          "nota": "Gym personal + pileta recovery en el club.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                ["Pecho inclinado con mancuernas", "4×8"],
+                ["Pecho", "4×8"]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                ["Remo a 1 brazo", "4×8"],
+                ["Bíceps con barra", "4×8"],
+                ["Tríceps en polea", "4×8"]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                ["Vuelos frontales", "4×8"],
+                ["Tríceps fondos", "4×8"],
+                ["Dorsal olímpica", "4×8"]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                ["Peso muerto a 1 pierna", "4×6"],
+                ["Búlgara", "4×6"]
+              ]
+            },
+            {
+              "titulo": "Pileta",
+              "texto": "3 bloques de 7 largos, 25 s entre largos, 2 min entre bloques."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "pretemporada-2027",
