@@ -42,48 +42,57 @@ export function resolverFecha(valor, plan) {
   return sumarDias(base, sign * (+m[3]) * (m[4] === "w" ? 7 : 1));
 }
 
-// Contexto de vista: { grupo: "seven"|"no-seven", posicion: "forward"|"back" }.
-// También acepta un id suelto ("seven", "forward", …).
+// Contexto de vista: { posicion: "forward"|"back" }. También acepta un id suelto ("forward", "back").
 export function contextoDe(plan, ctx) {
   if (ctx == null || ctx === "") return {};
   if (typeof ctx === "string") {
     if (plan.config.posiciones && plan.config.posiciones[ctx]) return { posicion: ctx };
-    if (plan.config.grupos && plan.config.grupos[ctx]) return { grupo: ctx };
-    throw new Error("Grupo o puesto desconocido: " + ctx);
+    throw new Error("Puesto desconocido: " + ctx);
   }
-  return { grupo: ctx.grupo || undefined, posicion: ctx.posicion || undefined };
+  return { posicion: ctx.posicion || undefined };
 }
 
-// Filtra fases por grupos (Seven hasta el 21/11) y por puesto (PLAN BACKS / FORWARDS).
-// No muta el plan original.
+// Filtra fases por puesto (PLAN BACKS / FORWARDS). No muta el plan original.
 export function planDeGrupo(plan, ctx) {
   const c = contextoDe(plan, ctx);
-  if (typeof ctx === "string" && !c.grupo && !c.posicion) throw new Error("Grupo o puesto desconocido: " + ctx);
+  if (typeof ctx === "string" && !c.posicion) throw new Error("Puesto desconocido: " + ctx);
   const fases = plan.fases
     .filter((f) => {
-      if (f.grupos && (!c.grupo || !f.grupos.includes(c.grupo))) return false;
       if (f.posiciones && (!c.posicion || !f.posiciones.includes(c.posicion))) return false;
       return true;
     })
     .map((f) => {
-      const extraG = (f.aConfirmarPorGrupo && c.grupo && f.aConfirmarPorGrupo[c.grupo]) || [];
       const extraP = (f.aConfirmarPorPuesto && c.posicion && f.aConfirmarPorPuesto[c.posicion]) || [];
       const { aConfirmarPorGrupo, aConfirmarPorPuesto, grupos, posiciones, ...rest } = f;
-      return { ...rest, aConfirmar: [...(f.aConfirmar || []), ...extraG, ...extraP] };
+      return { ...rest, aConfirmar: [...(f.aConfirmar || []), ...extraP] };
     });
   return {
     ...plan,
     config: {
       ...plan.config,
-      grupo: (c.grupo && plan.config.grupos && plan.config.grupos[c.grupo]) || plan.config.grupo,
       posicion: (c.posicion && plan.config.posiciones && plan.config.posiciones[c.posicion]) || plan.config.posicion,
     },
     fases,
   };
 }
 
-export function idsGrupo(plan) { return Object.keys((plan.config && plan.config.grupos) || {}); }
 export function idsPosicion(plan) { return Object.keys((plan.config && plan.config.posiciones) || {}); }
+
+// Mínimos de diciembre según puesto (null si la fecha está fuera del rango).
+export function minimosDe(iso, plan, posicion) {
+  const m = plan && plan.config && plan.config.minimosDiciembre;
+  if (!m || !posicion || !m[posicion]) return null;
+  if (m.desde && aDia(iso) < aDia(m.desde)) return null;
+  if (m.hasta && aDia(iso) > aDia(m.hasta)) return null;
+  return { titulo: m.titulo || "Mínimos de diciembre", items: m[posicion] };
+}
+
+// Indicaciones de gym (Pereira) vigentes desde una fecha.
+export function indicacionesGymDe(iso, plan) {
+  const i = plan && plan.config && plan.config.indicacionesGym;
+  if (!i || !i.desde || aDia(iso) < aDia(i.desde)) return null;
+  return i;
+}
 
 
 export function fasesOrdenadas(plan) {
@@ -101,7 +110,7 @@ function contiene(f, iso) {
   return f.hastaIso ? aDia(iso) <= aDia(f.hastaIso) : true;
 }
 
-// Una fase con "hasta" (ej. Seven) tapa al calendario común en ese rango.
+// Una fase con "hasta" tapa al calendario común en ese rango.
 function faseEn(iso, fs) {
   const en = fs.filter((f) => contiene(f, iso));
   const tapas = en.filter((f) => f.hastaIso);
@@ -160,7 +169,7 @@ function campoDe(fase, semanaFase, dia, plan, especial) {
 
 // Todo lo que corresponde a una fecha.
 export function diaDelPlan(iso, plan, ctx) {
-  const c = ctx ? contextoDe(plan, ctx) : (plan.config && { grupo: plan.config.grupo && plan.config.grupo.id, posicion: plan.config.posicion && plan.config.posicion.id }) || {};
+  const c = ctx ? contextoDe(plan, ctx) : (plan.config && { posicion: plan.config.posicion && plan.config.posicion.id }) || {};
   if (ctx) plan = planDeGrupo(plan, ctx);
   let { fase, siguiente } = faseDe(iso, plan);
   siguiente = ajustarProximaPuesto(iso, plan, c, fase, siguiente);

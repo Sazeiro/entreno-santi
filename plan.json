@@ -1,22 +1,10 @@
 {
   "version": 1,
-  "actualizado": "2026-11-28",
-  "fuente": "Ale Labonia (Lapo) · PLAN FORWARDS y PLAN BACKS · nuevo gym Backs (recibido 28/11/2026) + Backs Plantel 2027 Lapo (19–20/11/2026) + Plan Gym Seven San Carlos (recibido 2/11/2026)",
+  "actualizado": "2026-12-07",
+  "fuente": "Ale Labonia (Lapo) · Marcelo Pereira · PLAN FORWARDS y PLAN BACKS · semana feriados 7–13/12 + mínimos de diciembre (actualizado 7/12/2026)",
   "config": {
     "zonaHoraria": "America/Argentina/Buenos_Aires",
-    "mensajeDescanso": "Fin de temporada: semanas libres de trabajo físico. Descansen, duerman bien y coman rico.",
-    "grupos": {
-      "seven": {
-        "id": "seven",
-        "nombre": "Seven",
-        "etiqueta": "Seven"
-      },
-      "no-seven": {
-        "id": "no-seven",
-        "nombre": "No Seven",
-        "etiqueta": "No Seven"
-      }
-    },
+    "mensajeDescanso": "Descanso. Recuperá bien para la semana.",
     "inicioPlan": "2026-11-23",
     "inicioBacksGymNuevo": "2026-11-30",
     "modalPuestoDesde": "2026-11-22",
@@ -31,6 +19,61 @@
         "nombre": "Back",
         "etiqueta": "Back"
       }
+    },
+    "indicacionesGym": {
+      "desde": "2026-12-05",
+      "titulo": "Indicaciones Pereira",
+      "texto": "Sentadilla a 90°, no más profunda, y con más carga. Fuerza en 5–6 repeticiones: 6 al 80% del máximo, 5 al 85%, 3–4 al 90%, 1–2 al 95%. Pausas de 3 a 5 minutos. 2–3 series de aproximación, movilidad, core y preventivos. Dominadas con peso.",
+      "notaLapo": "No usen pesos bajos por comodidad."
+    },
+    "minimosDiciembre": {
+      "desde": "2026-12-01",
+      "hasta": "2026-12-31",
+      "titulo": "Mínimos de diciembre",
+      "back": [
+        {
+          "ejercicio": "Sentadilla a 90°",
+          "meta": "150 kg × 4–6"
+        },
+        {
+          "ejercicio": "Pecho plano",
+          "meta": "100 kg × 4–6"
+        },
+        {
+          "ejercicio": "Bíceps con barra",
+          "meta": "30 kg × 6"
+        },
+        {
+          "ejercicio": "Peso muerto hexagonal",
+          "meta": "150 kg × 2–4"
+        },
+        {
+          "ejercicio": "Bronco",
+          "meta": "4:40–4:45 (autotest con reloj)"
+        }
+      ],
+      "forward": [
+        {
+          "ejercicio": "Sentadilla a 90°",
+          "meta": "170 kg × 4–6"
+        },
+        {
+          "ejercicio": "Pecho plano",
+          "meta": "120 kg × 4–6"
+        },
+        {
+          "ejercicio": "Bíceps con barra",
+          "meta": "30 kg × 6"
+        },
+        {
+          "ejercicio": "Peso muerto hexagonal",
+          "meta": "160 kg × 2–4"
+        },
+        {
+          "ejercicio": "Bronco",
+          "meta": "5:30 1ª línea · 5:15 2ª línea · 4:50 3ª línea"
+        }
+      ]
     }
   },
   "fases": [
@@ -39,306 +82,7 @@
       "nombre": "Descanso",
       "tipo": "descanso",
       "inicio": "2026-10-26",
-      "descripcion": "Semanas libres de trabajo físico para el plantel, antes del plan por puesto."
-    },
-    {
-      "id": "seven",
-      "nombre": "Seven",
-      "tipo": "entrenamiento",
-      "inicio": "2026-11-02",
-      "descripcion": "Plan Gym Seven San Carlos: 3 días de gimnasio (Día 1 upper body, Día 2 lower body, Día 3 full body) hasta el Seven del 21/11/2026. Sin campo programado.",
-      "selectorManual": true,
-      "notaSugerencia": "Sugerencia por defecto (a confirmar): lunes Día 1, miércoles Día 2, viernes Día 3. Podés elegir otra sesión con los botones.",
-      "aConfirmar": [
-        "Qué día de la semana va cada sesión: el plan no lo indica (sugerencia por defecto: lunes Día 1, miércoles Día 2, viernes Día 3)."
-      ],
-      "semanaTipo": {
-        "lun": "D1",
-        "mar": null,
-        "mie": "D2",
-        "jue": null,
-        "vie": "D3",
-        "sab": null,
-        "dom": null
-      },
-      "diasCampo": [],
-      "campoProgramado": [],
-      "sesiones": {
-        "D1": {
-          "titulo": "Día 1 · Upper body",
-          "tipoDia": "fuerza",
-          "bloques": [
-            {
-              "titulo": "Entrada en calor",
-              "filas": [
-                [
-                  "1. Remo renegade",
-                  "2 x 6"
-                ],
-                [
-                  "2. Cuello con banda",
-                  "2 x 10 seg por lado"
-                ],
-                [
-                  "3. Apertura posterior en TRX",
-                  "2 x 10"
-                ],
-                [
-                  "4. Movilidad de hombros con banda",
-                  "2 x 10"
-                ]
-              ]
-            },
-            {
-              "titulo": "Superserie A",
-              "filas": [
-                [
-                  "1A. Press de pecho",
-                  "4 x 5"
-                ],
-                [
-                  "2A. Dominadas con peso TP",
-                  "4 x 5"
-                ]
-              ],
-              "nota": "Press de pecho: subir cargas en cada serie."
-            },
-            {
-              "titulo": "Superserie B",
-              "filas": [
-                [
-                  "1B. Press inclinado M",
-                  "3 x 10"
-                ],
-                [
-                  "2B. Remo a 1 brazo",
-                  "3 x 10"
-                ]
-              ]
-            },
-            {
-              "titulo": "Superserie C",
-              "filas": [
-                [
-                  "1C. Press Arnold",
-                  "3 x 10"
-                ],
-                [
-                  "2C. Hombros circular",
-                  "3 x 10"
-                ],
-                [
-                  "3C. Posterior",
-                  "3 x 10"
-                ]
-              ]
-            },
-            {
-              "titulo": "Circuito ABS",
-              "filas": [
-                [
-                  "Plancha frontal",
-                  "3 x 30 seg"
-                ],
-                [
-                  "Plancha lateral (por lado)",
-                  "3 x 30 seg"
-                ]
-              ]
-            },
-            {
-              "titulo": "Preventivo hombro",
-              "filas": [
-                [
-                  "Y-T-W",
-                  "2 x 10"
-                ]
-              ]
-            },
-            {
-              "titulo": "Playa",
-              "filas": [
-                [
-                  "Bíceps",
-                  "3 x 10"
-                ],
-                [
-                  "Tríceps",
-                  "3 x 10"
-                ]
-              ]
-            }
-          ]
-        },
-        "D2": {
-          "titulo": "Día 2 · Lower body",
-          "tipoDia": "fuerza",
-          "bloques": [
-            {
-              "titulo": "Entrada en calor",
-              "filas": [
-                [
-                  "1. Técnica de carrera",
-                  "5 min"
-                ],
-                [
-                  "2. Peso muerto + sentadilla",
-                  "2 x 3"
-                ],
-                [
-                  "3. Estocada dinámica",
-                  "2 x 8"
-                ],
-                [
-                  "4. Nórdico post",
-                  "2 x 8"
-                ]
-              ]
-            },
-            {
-              "titulo": "Superserie A",
-              "filas": [
-                [
-                  "1A. Saltos en altura",
-                  "3 x 3"
-                ],
-                [
-                  "2A. Paloma",
-                  "3 x 5"
-                ]
-              ]
-            },
-            {
-              "titulo": "Superserie B",
-              "filas": [
-                [
-                  "1B. Cargadas desde el piso",
-                  "4 x 3"
-                ],
-                [
-                  "2B. Gemelos ind con peso",
-                  "4 x 12"
-                ]
-              ],
-              "nota": "Cargadas: subir cargas en cada serie."
-            },
-            {
-              "titulo": "Serie C",
-              "filas": [
-                [
-                  "1C. Sentadilla post",
-                  "4 x 8"
-                ]
-              ]
-            },
-            {
-              "titulo": "Superserie D",
-              "filas": [
-                [
-                  "1D. Puente isquio",
-                  "3 x 10"
-                ],
-                [
-                  "2D. Plancha Copenhague",
-                  "3 x 15 seg"
-                ]
-              ]
-            },
-            {
-              "titulo": "Circuito ABS (3 x 10)",
-              "filas": [
-                [
-                  "Elevación de piernas extendidas alternadas",
-                  "3 x 10"
-                ],
-                [
-                  "Plancha lateral hip up",
-                  "3 x 10"
-                ],
-                [
-                  "Pallof",
-                  "3 x 10"
-                ],
-                [
-                  "Plancha baja",
-                  "3 x 10"
-                ]
-              ]
-            }
-          ]
-        },
-        "D3": {
-          "titulo": "Día 3 · Full body",
-          "tipoDia": "fuerza",
-          "bloques": [
-            {
-              "titulo": "Entrada en calor",
-              "filas": [
-                [
-                  "1. Técnica de carrera",
-                  "7 min"
-                ]
-              ]
-            },
-            {
-              "titulo": "Serie 1",
-              "filas": [
-                [
-                  "Cargadas aumentando carga",
-                  "3 x 3"
-                ]
-              ]
-            },
-            {
-              "titulo": "Superserie 2",
-              "filas": [
-                [
-                  "2A. Sentadilla aumentando (80%)",
-                  "3 x 3"
-                ],
-                [
-                  "2B. Saltos al cajón",
-                  "3 x 2"
-                ]
-              ]
-            },
-            {
-              "titulo": "Serie 3",
-              "filas": [
-                [
-                  "Peso muerto",
-                  "3 x 5"
-                ]
-              ]
-            },
-            {
-              "titulo": "Serie 4",
-              "filas": [
-                [
-                  "ABS a elección",
-                  "4 x 10"
-                ]
-              ]
-            }
-          ]
-        }
-      },
-      "grupos": [
-        "seven"
-      ],
-      "hasta": "2026-11-21"
-    },
-    {
-      "id": "post-seven",
-      "nombre": "Después del Seven",
-      "tipo": "descanso",
-      "inicio": "2026-11-22",
-      "descripcion": "Día libre después del Seven, antes del plan por puesto.",
-      "mensaje": "Después del Seven arranca el plan de tu puesto (PLAN BACKS o PLAN FORWARDS). Mientras tanto, descanso y recuperación.",
-      "grupos": [
-        "seven"
-      ],
-      "hasta": "2026-11-22"
+      "descripcion": "Días libres de trabajo físico programado."
     },
     {
       "id": "forwards",
@@ -419,7 +163,7 @@
               "titulo": "Bloque 4",
               "filas": [
                 [
-                  "Sentadilla frontal profunda",
+                  "Sentadilla frontal a 90°",
                   "4×6"
                 ],
                 [
@@ -566,7 +310,7 @@
           "titulo": "Jueves · Campo Lapo",
           "tipoDia": "campo-lapo",
           "etiqueta": "CAMPO LAPO",
-          "nota": "Todos los bloques: 4×6.",
+          "nota": "Campo en el club a las 21 h + gym. Todos los bloques: 4×6.",
           "bloques": [
             {
               "titulo": "Bloque 1",
@@ -585,7 +329,7 @@
               "titulo": "Bloque 2",
               "filas": [
                 [
-                  "Sentadilla detrás profunda",
+                  "Sentadilla detrás a 90°",
                   "4×6"
                 ],
                 [
@@ -626,7 +370,7 @@
           "titulo": "Viernes · Pileta recovery",
           "tipoDia": "pileta-recovery",
           "etiqueta": "PILETA RECOVERY",
-          "nota": "Todos los bloques: 4×8. Detalle de pileta: a confirmar",
+          "nota": "Gym personal + pileta recovery en el club. Bloques de gym: 4×8.",
           "bloques": [
             {
               "titulo": "Bloque 1",
@@ -685,350 +429,6 @@
                 [
                   "Dorsal dominada",
                   "4×8"
-                ]
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "backs",
-      "nombre": "PLAN BACKS",
-      "tipo": "entrenamiento",
-      "inicio": "2026-11-23",
-      "hasta": "@inicioBacksGymNuevo-1d",
-      "descripcion": "Plan Backs San Carlos (Ale Labonia / Lapo): fuerza, potencia y rendimiento. Semana tipo de lunes a viernes; sábado y domingo descanso.",
-      "nota": "Todos los bloques: 3×6. Cargas altas (que la 6ª cueste). Descanso 1–2 min entre ejercicios.",
-      "semanaTipo": {
-        "lun": "Lun",
-        "mar": "Mar",
-        "mie": "Mie",
-        "jue": "Jue",
-        "vie": "Vie",
-        "sab": null,
-        "dom": null
-      },
-      "sesiones": {
-        "Lun": {
-          "titulo": "Lunes · Campo Lapo",
-          "tipoDia": "campo-lapo",
-          "etiqueta": "CAMPO LAPO",
-          "nota": "PF en el club con Labonia + gym del plan.",
-          "bloques": [
-            {
-              "titulo": "Bloque 1",
-              "filas": [
-                [
-                  "Pecho plano",
-                  "3×6"
-                ],
-                [
-                  "Pecho inclinado mancuerna",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 2",
-              "filas": [
-                [
-                  "Dorsal remo 1 brazo",
-                  "3×6"
-                ],
-                [
-                  "Pecho inclinado",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 3",
-              "filas": [
-                [
-                  "Press hombros barra",
-                  "3×6"
-                ],
-                [
-                  "Bíceps martillo",
-                  "3×6"
-                ],
-                [
-                  "Tríceps polea",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 4",
-              "filas": [
-                [
-                  "Sentadilla frontal profunda",
-                  "3×6"
-                ],
-                [
-                  "Saltos cajón",
-                  "3×6"
-                ]
-              ]
-            }
-          ]
-        },
-        "Mar": {
-          "titulo": "Martes · Campo Lapo",
-          "tipoDia": "campo-lapo",
-          "etiqueta": "CAMPO LAPO",
-          "nota": "PF con Labonia en el club + gym.",
-          "bloques": [
-            {
-              "titulo": "Bloque 1",
-              "filas": [
-                [
-                  "Sentadilla búlgara",
-                  "3×6"
-                ],
-                [
-                  "Subida al banco",
-                  "3×6"
-                ],
-                [
-                  "Saltos extensión",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 2",
-              "filas": [
-                [
-                  "Tirones al mentón",
-                  "3×6"
-                ],
-                [
-                  "Saltos cajón",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 3",
-              "filas": [
-                [
-                  "Estocada fija con barra",
-                  "3×6"
-                ],
-                [
-                  "Peso muerto hexagonal",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 4",
-              "filas": [
-                [
-                  "Press con barra frontal",
-                  "3×6"
-                ],
-                [
-                  "Trapecio mancuernas",
-                  "3×6"
-                ]
-              ]
-            }
-          ]
-        },
-        "Mie": {
-          "titulo": "Miércoles · Libre",
-          "tipoDia": "libre",
-          "etiqueta": "LIBRE",
-          "nota": "Entrenamiento personal con plan del club (solo gym).",
-          "bloques": [
-            {
-              "titulo": "Bloque 1",
-              "filas": [
-                [
-                  "Pecho plano",
-                  "3×6"
-                ],
-                [
-                  "Pecho inclinado mancuerna",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 2",
-              "filas": [
-                [
-                  "Dominadas (banda elástica)",
-                  "3×6"
-                ],
-                [
-                  "Trapecio barra",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 3",
-              "filas": [
-                [
-                  "Bíceps barra",
-                  "3×6"
-                ],
-                [
-                  "Tríceps francés acostado",
-                  "3×6"
-                ],
-                [
-                  "Press hombros frontal",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 4",
-              "filas": [
-                [
-                  "Vuelos laterales",
-                  "3×6"
-                ],
-                [
-                  "Dorsal 1 brazo",
-                  "3×6"
-                ],
-                [
-                  "Bíceps martillo",
-                  "3×6"
-                ]
-              ]
-            }
-          ]
-        },
-        "Jue": {
-          "titulo": "Jueves · Campo Lapo",
-          "tipoDia": "campo-lapo",
-          "etiqueta": "CAMPO LAPO",
-          "nota": "PF con Labonia en el club + gym.",
-          "bloques": [
-            {
-              "titulo": "Bloque 1",
-              "filas": [
-                [
-                  "Tirones mentón desde suelo",
-                  "3×6"
-                ],
-                [
-                  "Press muerto",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 2",
-              "filas": [
-                [
-                  "Sentadilla detrás profunda",
-                  "3×6"
-                ],
-                [
-                  "Saltos largos",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 3",
-              "filas": [
-                [
-                  "Puente glúteo",
-                  "3×6"
-                ],
-                [
-                  "Subida cajón estabilidad",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 4",
-              "filas": [
-                [
-                  "Hexagonal",
-                  "3×6"
-                ],
-                [
-                  "Saltos largos",
-                  "3×6"
-                ]
-              ]
-            }
-          ]
-        },
-        "Vie": {
-          "titulo": "Viernes · Pileta recovery",
-          "tipoDia": "pileta-recovery",
-          "etiqueta": "PILETA RECOVERY",
-          "nota": "Gym personal + pileta recovery en el club.",
-          "bloques": [
-            {
-              "titulo": "Bloque 1",
-              "filas": [
-                [
-                  "Pecho inclinado mancuernas",
-                  "3×6"
-                ],
-                [
-                  "Pecho",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 2",
-              "filas": [
-                [
-                  "Remo 1 brazo",
-                  "3×6"
-                ],
-                [
-                  "Bíceps barra",
-                  "3×6"
-                ],
-                [
-                  "Tríceps polea",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 3",
-              "filas": [
-                [
-                  "Vuelos frontales",
-                  "3×6"
-                ],
-                [
-                  "Tríceps fondos",
-                  "3×6"
-                ],
-                [
-                  "Dorsal olímpica",
-                  "3×6"
-                ]
-              ]
-            },
-            {
-              "titulo": "Bloque 4",
-              "filas": [
-                [
-                  "Trapecio con barra",
-                  "3×6"
-                ],
-                [
-                  "Dorsal dominada",
-                  "3×6"
                 ]
               ]
             },
@@ -1037,18 +437,242 @@
               "texto": "3 bloques de 7 largos, 25 s entre largos, 2 min entre bloques."
             }
           ]
+        },
+        "LunSolo": {
+          "titulo": "Lunes · Gym",
+          "tipoDia": "gym",
+          "nota": "Gym por tu cuenta (sin sesión de campo en el club). Todos los bloques: 4×6.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Pecho plano",
+                  "4×6"
+                ],
+                [
+                  "Pecho inclinado mancuerna",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Dorsal remo 1 brazo",
+                  "4×6"
+                ],
+                [
+                  "Pecho inclinado",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Press hombros barra",
+                  "4×6"
+                ],
+                [
+                  "Bíceps martillo",
+                  "4×6"
+                ],
+                [
+                  "Tríceps polea",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Sentadilla frontal a 90°",
+                  "4×6"
+                ],
+                [
+                  "Saltos cajón",
+                  "4×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "MarSolo": {
+          "titulo": "Martes · Gym",
+          "tipoDia": "gym",
+          "nota": "Gym por tu cuenta (sin sesión de campo en el club). Todos los bloques: 4×6.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Sentadilla búlgara",
+                  "4×6"
+                ],
+                [
+                  "Subida al banco",
+                  "4×6"
+                ],
+                [
+                  "Saltos extensión",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Tirones al mentón",
+                  "4×6"
+                ],
+                [
+                  "Saltos cajón 6",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Estocada fija con barra",
+                  "4×6"
+                ],
+                [
+                  "Peso muerto hexagonal",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Press con barra frontal",
+                  "4×6"
+                ],
+                [
+                  "Trapecio mancuernas",
+                  "4×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "MieEstimulo": {
+          "titulo": "Miércoles · Libre + estímulo",
+          "tipoDia": "libre-estimulo",
+          "etiqueta": "LIBRE",
+          "nota": "Gym 4×5 + estímulo físico después de las pesas (solo esta semana).",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Pecho plano",
+                  "4×5"
+                ],
+                [
+                  "Pecho inclinado mancuerna",
+                  "4×5"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Dominadas (banda elástica)",
+                  "4×5"
+                ],
+                [
+                  "Trapecio barra",
+                  "4×5"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Bíceps barra",
+                  "4×5"
+                ],
+                [
+                  "Tríceps francés acostado",
+                  "4×5"
+                ],
+                [
+                  "Press hombros frontal",
+                  "4×5"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Vuelos laterales",
+                  "4×5"
+                ],
+                [
+                  "Dorsal 1 brazo",
+                  "4×5"
+                ],
+                [
+                  "Bíceps martillo",
+                  "4×5"
+                ]
+              ]
+            }
+          ],
+          "estimulo": {
+            "titulo": "Estímulo físico después de las pesas",
+            "nota": "Esta semana solamente: elegí una de las dos opciones.",
+            "opciones": [
+              {
+                "nombre": "Gimnasio",
+                "lista": [
+                  "Cinta: 10 × 30″ a velocidad 17, con pausa de 3′",
+                  "Air bike: 10 × 20″–20″ a intensidad 80/90",
+                  "Bici con carga 6 a 130: 10 × 15″–15″"
+                ]
+              },
+              {
+                "nombre": "Campo",
+                "lista": [
+                  "Entrada en calor y activación",
+                  "B1: 8 × 100 m en 20″ con 40″ de pausa",
+                  "B2: 8 × 50 m ida y vuelta con 40″",
+                  "B3: 8 × ida y vuelta 4 veces a 25 yardas con 40″",
+                  "B4: 8 × 100 m con 40″",
+                  "3′ entre bloques"
+                ]
+              }
+            ]
+          }
         }
       },
-      "posiciones": [
-        "back"
-      ],
-      "avisoVigencia": {
-        "desde": "2026-12-23",
-        "texto": "Plan vigente hasta el 22/12, a confirmar si sigue"
-      },
-      "aConfirmar": [
-        "Plan vigente hasta el 22/12, a confirmar si sigue"
-      ]
+      "nota": "Carga alta: la última repetición tiene que costar. Pausas según indicaciones del staff.",
+      "semanasEspeciales": {
+        "2026-12-07": {
+          "nombre": "Semana feriados",
+          "dias": {
+            "lun": "LunSolo",
+            "mar": "MarSolo",
+            "mie": "MieEstimulo",
+            "jue": "Jue",
+            "vie": "Vie",
+            "sab": null,
+            "dom": null
+          }
+        }
+      }
     },
     {
       "id": "backs-labonia-dic",
@@ -1059,7 +683,7 @@
         "back"
       ],
       "descripcion": "Plan Backs San Carlos (Ale Labonia / Lapo, gym nuevo 28/11/2026): fuerza, potencia y rendimiento. Semana tipo de lunes a viernes; sábado y domingo descanso.",
-      "nota": "Pausa 1–2 min entre ejercicios. Carga alta: la última repetición tiene que costar. Diciembre es el mes más importante para poner cargas altas; solo descansamos sábado y domingo.",
+      "nota": "Carga alta: la última repetición tiene que costar. Diciembre es el mes más importante para poner cargas altas; solo descansamos sábado y domingo.",
       "avisoVigencia": {
         "desde": "2026-12-23",
         "texto": "Plan vigente hasta el 22/12, a confirmar si sigue"
@@ -1086,30 +710,57 @@
             {
               "titulo": "Bloque 1",
               "filas": [
-                ["Sentadilla detrás profunda", "4×6"],
-                ["Hexagonal", "4×6"]
+                [
+                  "Sentadilla detrás a 90°",
+                  "4×6"
+                ],
+                [
+                  "Hexagonal",
+                  "4×6"
+                ]
               ]
             },
             {
               "titulo": "Bloque 2",
               "filas": [
-                ["Tirones al mentón desde el suelo", "4×6"],
-                ["Remo dorsal con barra", "4×6"]
+                [
+                  "Tirones al mentón desde el suelo",
+                  "4×6"
+                ],
+                [
+                  "Remo dorsal con barra",
+                  "4×6"
+                ]
               ]
             },
             {
               "titulo": "Bloque 3",
               "filas": [
-                ["Press de hombros con barra", "4×6"],
-                ["Bíceps martillo", "4×6"],
-                ["Tríceps en polea o francés", "4×6"]
+                [
+                  "Press de hombros con barra",
+                  "4×6"
+                ],
+                [
+                  "Bíceps martillo",
+                  "4×6"
+                ],
+                [
+                  "Tríceps en polea o francés",
+                  "4×6"
+                ]
               ]
             },
             {
               "titulo": "Bloque 4",
               "filas": [
-                ["Remo dorsal a 1 brazo", "4×6"],
-                ["Pecho plano", "4×6"]
+                [
+                  "Remo dorsal a 1 brazo",
+                  "4×6"
+                ],
+                [
+                  "Pecho plano",
+                  "4×6"
+                ]
               ]
             }
           ]
@@ -1123,32 +774,65 @@
             {
               "titulo": "Bloque 1",
               "filas": [
-                ["Sentadilla búlgara", "4×6"],
-                ["Subida al banco lateral", "4×6"],
-                ["Saltos de extensión", "6"]
+                [
+                  "Sentadilla búlgara",
+                  "4×6"
+                ],
+                [
+                  "Subida al banco lateral",
+                  "4×6"
+                ],
+                [
+                  "Saltos de extensión",
+                  "6"
+                ]
               ]
             },
             {
               "titulo": "Bloque 2",
               "filas": [
-                ["Peso muerto hexagonal", "4×6"],
-                ["Saltos largos", "4"]
+                [
+                  "Peso muerto hexagonal",
+                  "4×6"
+                ],
+                [
+                  "Saltos largos",
+                  "4"
+                ]
               ]
             },
             {
               "titulo": "Bloque 3",
               "filas": [
-                ["Cargada", "4×6"],
-                ["Pelota contra el suelo", "6"],
-                ["Saltos al cajón", "6"]
+                [
+                  "Cargada",
+                  "4×6"
+                ],
+                [
+                  "Pelota contra el suelo",
+                  "6"
+                ],
+                [
+                  "Saltos al cajón",
+                  "6"
+                ]
               ]
             },
             {
               "titulo": "Bloque 4",
               "filas": [
-                ["Bíceps martillo", "4-4-4"],
-                ["Trapecio con mancuernas", "4×6"],
-                ["Pase de pelota contra la pared", "4×6"]
+                [
+                  "Bíceps martillo",
+                  "4-4-4"
+                ],
+                [
+                  "Trapecio con mancuernas",
+                  "4×6"
+                ],
+                [
+                  "Pase de pelota contra la pared",
+                  "4×6"
+                ]
               ]
             }
           ]
@@ -1162,30 +846,57 @@
             {
               "titulo": "Bloque 1",
               "filas": [
-                ["Pecho plano", "4×5"],
-                ["Remo dorsal a 1 brazo", "4×5"]
+                [
+                  "Pecho plano",
+                  "4×5"
+                ],
+                [
+                  "Remo dorsal a 1 brazo",
+                  "4×5"
+                ]
               ]
             },
             {
               "titulo": "Bloque 2",
               "filas": [
-                ["Dorsal toma bíceps", "4×5"],
-                ["Pecho inclinado", "4×5"]
+                [
+                  "Dorsal toma bíceps",
+                  "4×5"
+                ],
+                [
+                  "Pecho inclinado",
+                  "4×5"
+                ]
               ]
             },
             {
               "titulo": "Bloque 3",
               "filas": [
-                ["Camilla de cuádriceps", "4×5"],
-                ["Prensa o sentadilla frontal", "4×5"]
+                [
+                  "Camilla de cuádriceps",
+                  "4×5"
+                ],
+                [
+                  "Prensa o sentadilla frontal",
+                  "4×5"
+                ]
               ]
             },
             {
               "titulo": "Bloque 4",
               "filas": [
-                ["Press de hombros", "4×5"],
-                ["Vuelo lateral", "4×5"],
-                ["Trapecio con barra", "4×5"]
+                [
+                  "Press de hombros",
+                  "4×5"
+                ],
+                [
+                  "Vuelo lateral",
+                  "4×5"
+                ],
+                [
+                  "Trapecio con barra",
+                  "4×5"
+                ]
               ]
             }
           ]
@@ -1199,29 +910,53 @@
             {
               "titulo": "Bloque 1",
               "filas": [
-                ["Tirones al mentón desde el suelo", "4×6"],
-                ["Peso muerto", "4×6"]
+                [
+                  "Tirones al mentón desde el suelo",
+                  "4×6"
+                ],
+                [
+                  "Peso muerto",
+                  "4×6"
+                ]
               ]
             },
             {
               "titulo": "Bloque 2",
               "filas": [
-                ["Sentadilla detrás profunda", "4×6"],
-                ["Saltos largos", "4×6"]
+                [
+                  "Sentadilla detrás a 90°",
+                  "4×6"
+                ],
+                [
+                  "Saltos largos",
+                  "4×6"
+                ]
               ]
             },
             {
               "titulo": "Bloque 3",
               "filas": [
-                ["Puente de glúteo", "4×6"],
-                ["Subida al cajón estabilidad", "4×6"]
+                [
+                  "Puente de glúteo",
+                  "4×6"
+                ],
+                [
+                  "Subida al cajón estabilidad",
+                  "4×6"
+                ]
               ]
             },
             {
               "titulo": "Bloque 4",
               "filas": [
-                ["Hexagonal", "4×6"],
-                ["Saltos largos", "6"]
+                [
+                  "Hexagonal",
+                  "4×6"
+                ],
+                [
+                  "Saltos largos",
+                  "6"
+                ]
               ]
             }
           ]
@@ -1235,31 +970,61 @@
             {
               "titulo": "Bloque 1",
               "filas": [
-                ["Pecho inclinado con mancuernas", "4×8"],
-                ["Pecho", "4×8"]
+                [
+                  "Pecho inclinado con mancuernas",
+                  "4×8"
+                ],
+                [
+                  "Pecho",
+                  "4×8"
+                ]
               ]
             },
             {
               "titulo": "Bloque 2",
               "filas": [
-                ["Remo a 1 brazo", "4×8"],
-                ["Bíceps con barra", "4×8"],
-                ["Tríceps en polea", "4×8"]
+                [
+                  "Remo a 1 brazo",
+                  "4×8"
+                ],
+                [
+                  "Bíceps con barra",
+                  "4×8"
+                ],
+                [
+                  "Tríceps en polea",
+                  "4×8"
+                ]
               ]
             },
             {
               "titulo": "Bloque 3",
               "filas": [
-                ["Vuelos frontales", "4×8"],
-                ["Tríceps fondos", "4×8"],
-                ["Dorsal olímpica", "4×8"]
+                [
+                  "Vuelos frontales",
+                  "4×8"
+                ],
+                [
+                  "Tríceps fondos",
+                  "4×8"
+                ],
+                [
+                  "Dorsal olímpica",
+                  "4×8"
+                ]
               ]
             },
             {
               "titulo": "Bloque 4",
               "filas": [
-                ["Peso muerto a 1 pierna", "4×6"],
-                ["Búlgara", "4×6"]
+                [
+                  "Peso muerto a 1 pierna",
+                  "4×6"
+                ],
+                [
+                  "Búlgara",
+                  "4×6"
+                ]
               ]
             },
             {
@@ -1267,6 +1032,243 @@
               "texto": "3 bloques de 7 largos, 25 s entre largos, 2 min entre bloques."
             }
           ]
+        },
+        "LunSolo": {
+          "titulo": "Lunes · Gym",
+          "tipoDia": "gym",
+          "nota": "Gym por tu cuenta (sin sesión de campo en el club). Todos los bloques: 4×6.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Sentadilla detrás a 90°",
+                  "4×6"
+                ],
+                [
+                  "Hexagonal",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Tirones al mentón desde el suelo",
+                  "4×6"
+                ],
+                [
+                  "Remo dorsal con barra",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Press de hombros con barra",
+                  "4×6"
+                ],
+                [
+                  "Bíceps martillo",
+                  "4×6"
+                ],
+                [
+                  "Tríceps en polea o francés",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Remo dorsal a 1 brazo",
+                  "4×6"
+                ],
+                [
+                  "Pecho plano",
+                  "4×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "MarSolo": {
+          "titulo": "Martes · Gym",
+          "tipoDia": "gym",
+          "nota": "Gym por tu cuenta (sin sesión de campo en el club). Todos los bloques: 4×6.",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Sentadilla búlgara",
+                  "4×6"
+                ],
+                [
+                  "Subida al banco lateral",
+                  "4×6"
+                ],
+                [
+                  "Saltos de extensión",
+                  "6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Peso muerto hexagonal",
+                  "4×6"
+                ],
+                [
+                  "Saltos largos",
+                  "4"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Cargada",
+                  "4×6"
+                ],
+                [
+                  "Pelota contra el suelo",
+                  "6"
+                ],
+                [
+                  "Saltos al cajón",
+                  "6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Bíceps martillo",
+                  "4-4-4"
+                ],
+                [
+                  "Trapecio con mancuernas",
+                  "4×6"
+                ],
+                [
+                  "Pase de pelota contra la pared",
+                  "4×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "MieEstimulo": {
+          "titulo": "Miércoles · Libre + estímulo",
+          "tipoDia": "libre-estimulo",
+          "etiqueta": "LIBRE",
+          "nota": "Gym 4×5 + estímulo físico después de las pesas (solo esta semana).",
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Pecho plano",
+                  "4×5"
+                ],
+                [
+                  "Remo dorsal a 1 brazo",
+                  "4×5"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Dorsal toma bíceps",
+                  "4×5"
+                ],
+                [
+                  "Pecho inclinado",
+                  "4×5"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Camilla de cuádriceps",
+                  "4×5"
+                ],
+                [
+                  "Prensa o sentadilla frontal",
+                  "4×5"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Press de hombros",
+                  "4×5"
+                ],
+                [
+                  "Vuelo lateral",
+                  "4×5"
+                ],
+                [
+                  "Trapecio con barra",
+                  "4×5"
+                ]
+              ]
+            }
+          ],
+          "estimulo": {
+            "titulo": "Estímulo físico después de las pesas",
+            "nota": "Esta semana solamente: elegí una de las dos opciones.",
+            "opciones": [
+              {
+                "nombre": "Gimnasio",
+                "lista": [
+                  "Cinta: 10 × 30″ a velocidad 17, con pausa de 3′",
+                  "Air bike: 10 × 20″–20″ a intensidad 80/90",
+                  "Bici con carga 6 a 130: 10 × 15″–15″"
+                ]
+              },
+              {
+                "nombre": "Campo",
+                "lista": [
+                  "Entrada en calor y activación",
+                  "B1: 8 × 100 m en 20″ con 40″ de pausa",
+                  "B2: 8 × 50 m ida y vuelta con 40″",
+                  "B3: 8 × ida y vuelta 4 veces a 25 yardas con 40″",
+                  "B4: 8 × 100 m con 40″",
+                  "3′ entre bloques"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "semanasEspeciales": {
+        "2026-12-07": {
+          "nombre": "Semana feriados",
+          "dias": {
+            "lun": "LunSolo",
+            "mar": "MarSolo",
+            "mie": "MieEstimulo",
+            "jue": "Jue",
+            "vie": "Vie",
+            "sab": null,
+            "dom": null
+          }
         }
       }
     },

@@ -26,6 +26,8 @@ main{padding:4px 14px 24px;max-width:720px;margin:0 auto}
 .hero .chip{background:rgba(255,255,255,.16);color:#fff}
 .chip.acc,.hero .chip.acc{background:var(--gold);color:var(--navy3)}
 h2{font-size:19px;margin:0 0 10px;color:var(--navy);padding-bottom:6px;border-bottom:3px solid var(--gold);display:inline-block}
+.subh{font-size:16px;margin:14px 0 8px;color:var(--navy2);font-weight:800}
+.minimos{border-left:5px solid var(--gold)}
 table{width:100%;border-collapse:collapse}
 td{padding:10px 4px;border-top:1px solid var(--line);vertical-align:top}
 tr:first-child td{border-top:0}

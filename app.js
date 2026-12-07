@@ -1,17 +1,13 @@
-import { hoyEnZona, diaDelPlan as diaBase, semanaDelPlan as semanaBase, conEleccion, planDeGrupo, sumarDias, lunesDe, fechaLinda, fechaCorta, DIAS_LARGO } from "./logic.js";
+import { hoyEnZona, diaDelPlan as diaBase, semanaDelPlan as semanaBase, conEleccion, planDeGrupo, sumarDias, lunesDe, fechaLinda, fechaCorta, DIAS_LARGO, minimosDe, indicacionesGymDe } from "./logic.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const txt = (t) => esc(t).replace(/(a confirmar)/gi, '<span class="aconf">$1</span>');
 
-const KEY_GRUPO = "entreno:grupo";
+const KEY_GRUPO = "entreno:grupo"; // legado Seven: se ignora y se borra
 const KEY_PUESTO = "entreno:posicion";
 
-let planRaw, plan, grupo, posicion, hoy, fecha, vista = "hoy";
-
-const cortePuesto = () => (planRaw && planRaw.config && planRaw.config.modalPuestoDesde) || "2026-11-22";
-const pidePuesto = () => hoy >= cortePuesto();
-
+let planRaw, plan, posicion, hoy, fecha, vista = "hoy";
 
 function leerUrl() {
   const q = new URLSearchParams(location.search);
@@ -38,7 +34,36 @@ function bloque(b) {
   return h + "</section>";
 }
 
-// Sesión elegida a mano (fases con selectorManual, ej. Seven): se guarda por fecha en este teléfono.
+function estimuloCard(est) {
+  if (!est) return "";
+  let h = `<section class="card"><h2>${esc(est.titulo || "Estímulo físico")}</h2>`;
+  if (est.nota) h += `<p class="nota">${txt(est.nota)}</p>`;
+  for (const op of est.opciones || []) {
+    h += `<h3 class="subh">${esc(op.nombre)}</h3>`;
+    if (op.lista) h += `<ol>${op.lista.map((i) => `<li>${txt(i)}</li>`).join("")}</ol>`;
+    if (op.filas) h += `<table>${op.filas.map(([e, d]) => `<tr><td>${txt(e)}</td><td class="dosis">${txt(d)}</td></tr>`).join("")}</table>`;
+    if (op.texto) h += `<p>${txt(op.texto)}</p>`;
+  }
+  return h + "</section>";
+}
+
+function minimosCard(iso) {
+  const m = minimosDe(iso, planRaw, posicion);
+  if (!m) return "";
+  return `<section class="card minimos"><h2>${esc(m.titulo)}</h2>
+    <table>${m.items.map((i) => `<tr><td>${txt(i.ejercicio)}</td><td class="dosis${String(i.meta).length > 18 ? " largo" : ""}">${txt(i.meta)}</td></tr>`).join("")}</table></section>`;
+}
+
+function indicacionesCard(iso, tieneGym) {
+  if (!tieneGym) return "";
+  const i = indicacionesGymDe(iso, planRaw);
+  if (!i) return "";
+  return `<section class="card"><h2>${esc(i.titulo || "Indicaciones")}</h2>
+    <p class="nota">${txt(i.texto)}</p>
+    ${i.notaLapo ? `<p class="nota"><b>Lapo:</b> ${txt(i.notaLapo)}</p>` : ""}</section>`;
+}
+
+// Sesión elegida a mano (fases con selectorManual): se guarda por fecha en este teléfono.
 const keySesion = (f) => "sesion:" + f;
 const elegida = (f) => { try { return localStorage.getItem(keySesion(f)); } catch { return null; } };
 const diaDelPlan = (f, p) => conEleccion(diaBase(f, p), elegida(f));
@@ -94,7 +119,6 @@ function avisoVigencia(d) {
 }
 
 function avisoCalendario(d) {
-  // Solo en la postemporada (fases que cuelgan de inicioPlan) o el descanso previo a ella.
   const f = d && (d.tipo === "descanso" ? d.proxima : d.fase);
   if (!f || !String(f.inicio).startsWith("@inicioPlan")) return "";
   return plan.config.notaCalendario ? `<section class="card"><p class="nota">${txt(plan.config.notaCalendario)}</p></section>` : "";
@@ -105,20 +129,23 @@ function vistaDia(d) {
   if (d.tipo === "descanso") {
     h += `<section class="card"><p class="big">😴 Descanso</p><p>${txt(d.fase && d.fase.mensaje || plan.config.mensajeDescanso || "Día libre.")}</p>
       ${d.faltan > 0 ? `<p>${textoArranque(d)}</p>` : ""}</section>` + avisoCalendario(d);
-    return h;
+    return h + minimosCard(d.fecha);
   }
   if (d.tipo !== "entrenamiento") {
-    return h + `<section class="card"><p class="big">📋 ${esc(d.fase.nombre)}</p><p>${txt(d.fase.descripcion || "Plan a definir.")}</p><p>Plan <span class="aconf">a confirmar</span>: cuando llegue el plan nuevo del club se carga acá.</p></section>`;
+    return h + `<section class="card"><p class="big">📋 ${esc(d.fase.nombre)}</p><p>${txt(d.fase.descripcion || "Plan a definir.")}</p><p>Plan <span class="aconf">a confirmar</span>: cuando llegue el plan nuevo del club se carga acá.</p></section>` + minimosCard(d.fecha);
   }
-  h += avisoCalendario(d) + avisoVigencia(d);
+  h += avisoCalendario(d) + avisoVigencia(d) + minimosCard(d.fecha);
+  const tieneGym = !!(d.sesion && (d.sesion.bloques || []).length);
+  h += indicacionesCard(d.fecha, tieneGym);
   if (d.fase.selectorManual && !d.sesion) {
     h += `<section class="card"><p class="big">Día libre</p><p>Hoy no hay sesión sugerida. Si querés entrenar, <b>elegí tu sesión</b> abajo.</p></section>` + selectorSesion(d);
   } else if (d.sesion) {
     h += selectorSesion(d);
     h += `<section class="card"><p class="big">🏋️ ${esc(d.sesion.titulo)}</p>${d.sugerida ? `<p class="nota">Sesión sugerida para hoy (día <span class="aconf">a confirmar</span>).</p>` : ""}${d.sesion.nota ? `<p class="nota">${txt(d.sesion.nota)}</p>` : ""}${d.fase.nota || d.fase.descansoSeries ? `<p class="nota">${txt(d.fase.nota || d.fase.descansoSeries)}</p>` : ""}</section>`;
     h += (d.sesion.bloques || []).map(bloque).join("");
+    h += estimuloCard(d.sesion.estimulo);
   } else {
-    h += `<section class="card"><p class="big">Sin gimnasio hoy</p><p>${d.campo ? "Si te toca, aprovechá para una sesión de campo." : "Descanso / recuperación."}</p></section>`;
+    h += `<section class="card"><p class="big">Sin gimnasio hoy</p><p>${d.campo ? "Si te toca, aprovechá para una sesión de campo." : txt(plan.config.mensajeDescanso || "Descanso / recuperación.")}</p></section>`;
   }
   h += campoCard(d);
   if (d.fase.aConfirmar && d.fase.aConfirmar.length) h += `<section class="card"><details><summary>Pendientes a confirmar de esta fase</summary><ul>${d.fase.aConfirmar.map((x) => `<li>${txt(x)}</li>`).join("")}</ul></details></section>`;
@@ -128,7 +155,8 @@ function vistaDia(d) {
 function vistaSemana() {
   const dias = semanaDelPlan(fecha, plan);
   const lun = dias[0].fecha, dom = dias[6].fecha;
-  let h = `<section class="card hero"><h1>Semana</h1><div class="sub">${fechaCorta(lun)} al ${fechaCorta(dom)}</div><div class="chips">${dias[0].fase ? `<span class="chip acc">${esc(dias[0].fase.nombre)}</span>` : ""}${dias[0].tipo === "entrenamiento" ? `<span class="chip">Semana ${dias[0].semanaFase} de la fase</span>` : ""}</div></section>`;
+  let h = `<section class="card hero"><h1>Semana</h1><div class="sub">${fechaCorta(lun)} al ${fechaCorta(dom)}</div><div class="chips">${dias[0].fase ? `<span class="chip acc">${esc(dias[0].fase.nombre)}</span>` : ""}${dias[0].tipo === "entrenamiento" ? `<span class="chip">Semana ${dias[0].semanaFase} de la fase</span>` : ""}${dias[0].especial ? `<span class="chip">${esc(dias[0].especial.nombre)}</span>` : ""}</div></section>`;
+  h += minimosCard(fecha);
   h += dias.map((d) => {
     let s;
     if (d.tipo === "descanso") s = "Descanso";
@@ -143,12 +171,6 @@ function vistaSemana() {
   return h + (dias.map(avisoCalendario).find(Boolean) || "") + (dias.map(avisoVigencia).find(Boolean) || "");
 }
 
-function leerGrupo() {
-  try {
-    const id = localStorage.getItem(KEY_GRUPO);
-    return planRaw.config.grupos && planRaw.config.grupos[id] ? id : null;
-  } catch { return null; }
-}
 function leerPuesto() {
   try {
     const id = localStorage.getItem(KEY_PUESTO);
@@ -156,21 +178,19 @@ function leerPuesto() {
   } catch { return null; }
 }
 
+function limpiarGrupoLegado() {
+  try { localStorage.removeItem(KEY_GRUPO); } catch {}
+}
+
 function aplicarContexto() {
-  plan = planDeGrupo(planRaw, { grupo, posicion });
+  plan = planDeGrupo(planRaw, { posicion });
   const btn = $("#grupo-btn");
-  if (pidePuesto()) {
-    if (posicion) {
-      const et = planRaw.config.posiciones[posicion].etiqueta;
-      btn.hidden = false;
-      btn.textContent = `Puesto: ${et} · cambiar`;
-    } else btn.hidden = true;
-  } else if (grupo) {
-    const et = planRaw.config.grupos[grupo].etiqueta;
+  if (posicion) {
+    const et = planRaw.config.posiciones[posicion].etiqueta;
     btn.hidden = false;
-    btn.textContent = `Grupo: ${et} · cambiar`;
+    btn.textContent = `Puesto: ${et} · cambiar`;
   } else btn.hidden = true;
-  if (grupo) document.body.dataset.grupo = grupo; else delete document.body.dataset.grupo;
+  delete document.body.dataset.grupo;
   if (posicion) document.body.dataset.posicion = posicion; else delete document.body.dataset.posicion;
   render();
 }
@@ -180,11 +200,6 @@ function cerrarModal() {
   el.hidden = true;
   el.innerHTML = "";
   document.body.classList.remove("con-modal");
-}
-
-function abrirModal(obligatorio) {
-  if (pidePuesto()) abrirModalPuesto(obligatorio);
-  else abrirModalSeven(obligatorio);
 }
 
 function pintarModal(titulo, texto, botones, obligatorio, focusSel) {
@@ -203,33 +218,13 @@ function pintarModal(titulo, texto, botones, obligatorio, focusSel) {
   (el.querySelector(focusSel) || el).focus();
 }
 
-function abrirModalSeven(obligatorio) {
-  const actual = grupo;
-  pintarModal(
-    "¿Jugás Seven?",
-    "Para mostrarte el plan que te toca, decinos si estás en el grupo que juega el Seven.",
-    `<button class="op si" data-grupo="seven" ${actual === "seven" ? "aria-current='true'" : ""}>Sí, juego el Seven<small>Gym Seven hasta el 21/11; desde el 22/11 elegís si sos forward o back</small></button>
-      <button class="op no" data-grupo="no-seven" ${actual === "no-seven" ? "aria-current='true'" : ""}>No, no juego el Seven<small>Desde el 22/11 elegís si sos forward o back</small></button>`,
-    obligatorio,
-    "[data-grupo]",
-  );
-  $("#modal").querySelectorAll("[data-grupo]").forEach((b) => {
-    b.onclick = () => {
-      try { localStorage.setItem(KEY_GRUPO, b.dataset.grupo); } catch {}
-      grupo = b.dataset.grupo;
-      aplicarContexto();
-      cerrarModal();
-    };
-  });
-}
-
 function abrirModalPuesto(obligatorio) {
   const actual = posicion;
   pintarModal(
     "¿Sos forward o back?",
     "Para mostrarte el plan que te toca, decinos tu puesto.",
-    `<button class="op si" data-posicion="forward" ${actual === "forward" ? "aria-current='true'" : ""}>Forward<small>PLAN FORWARDS desde el 23/11</small></button>
-      <button class="op no" data-posicion="back" ${actual === "back" ? "aria-current='true'" : ""}>Back<small>PLAN BACKS desde el 23/11</small></button>`,
+    `<button class="op si" data-posicion="forward" ${actual === "forward" ? "aria-current='true'" : ""}>Forward<small>PLAN FORWARDS</small></button>
+      <button class="op no" data-posicion="back" ${actual === "back" ? "aria-current='true'" : ""}>Back<small>PLAN BACKS</small></button>`,
     obligatorio,
     "[data-posicion]",
   );
@@ -241,6 +236,10 @@ function abrirModalPuesto(obligatorio) {
       cerrarModal();
     };
   });
+}
+
+function abrirModal(obligatorio) {
+  abrirModalPuesto(obligatorio);
 }
 
 function render() {
@@ -281,18 +280,14 @@ async function init() {
     let d = hechas(fecha); d = e.target.checked ? [...new Set([...d, n])] : d.filter((x) => x !== n);
     localStorage.setItem(keyCampo(fecha), JSON.stringify(d)); render();
   });
-  // Si cambia el día con la app abierta (pasa la medianoche), refrescar.
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState !== "visible" || new URLSearchParams(location.search).get("fecha")) return;
     const h = hoyEnZona(planRaw.config.zonaHoraria); if (h !== hoy) { const enHoy = fecha === hoy; hoy = h; if (enHoy) fecha = h; render(); }
   });
-  grupo = leerGrupo();
+  limpiarGrupoLegado();
   posicion = leerPuesto();
-  if (pidePuesto()) {
-    if (posicion) aplicarContexto();
-    else { $("#app").innerHTML = ""; abrirModalPuesto(true); }
-  } else if (grupo) aplicarContexto();
-  else { $("#app").innerHTML = ""; abrirModalSeven(true); }
+  if (posicion) aplicarContexto();
+  else { $("#app").innerHTML = ""; abrirModalPuesto(true); }
 }
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
