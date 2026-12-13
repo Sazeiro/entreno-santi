@@ -20,13 +20,14 @@ function leerUrl() {
 }
 function irA(v, f) { vista = v; fecha = f; history.replaceState(null, "", location.pathname + location.search + "#" + v + (f !== hoy ? "/" + f : "")); render(); }
 
-function bloque(b) {
+function bloque(b, extraClass) {
   if (b.ref) {
     const r = plan.bloques[b.ref];
     if (!r) return "";
     return `<section class="card"><h2>⚡ ${esc(r.titulo)}</h2><ol>${r.lista.map((i) => `<li>${txt(i)}</li>`).join("")}</ol>${r.nota ? `<p class="nota">${txt(r.nota)}</p>` : ""}</section>`;
   }
-  let h = `<section class="card"><h2>${esc(b.titulo || "")}</h2>`;
+  const cls = extraClass ? ` card ${extraClass}` : " card";
+  let h = `<section class="${cls.trim()}"><h2>${esc(b.titulo || "")}</h2>`;
   if (b.filas) h += `<table>${b.filas.map(([e, d]) => `<tr><td>${txt(e)}</td><td class="dosis${String(d).length > 20 ? " largo" : ""}">${txt(d)}</td></tr>`).join("")}</table>`;
   if (b.lista) h += `<ol>${b.lista.map((i) => `<li>${txt(i)}</li>`).join("")}</ol>`;
   if (b.texto) h += `<p>${txt(b.texto)}</p>`;
@@ -118,6 +119,11 @@ function avisoVigencia(d) {
   return `<section class="card aviso"><b>${txt(a.texto)}</b></section>`;
 }
 
+function avisoFechaCard(d) {
+  if (!d || !d.avisoFecha) return "";
+  return `<section class="card aviso"><b>${txt(d.avisoFecha)}</b></section>`;
+}
+
 function avisoCalendario(d) {
   const f = d && (d.tipo === "descanso" ? d.proxima : d.fase);
   if (!f || !String(f.inicio).startsWith("@inicioPlan")) return "";
@@ -132,16 +138,20 @@ function vistaDia(d) {
     return h + minimosCard(d.fecha);
   }
   if (d.tipo !== "entrenamiento") {
-    return h + `<section class="card"><p class="big">📋 ${esc(d.fase.nombre)}</p><p>${txt(d.fase.descripcion || "Plan a definir.")}</p><p>Plan <span class="aconf">a confirmar</span>: cuando llegue el plan nuevo del club se carga acá.</p></section>` + minimosCard(d.fecha);
+    const desc = d.fase.descripcion || "Plan a definir.";
+    const yaConfirma = /a confirmar/i.test(`${d.fase.nombre || ""} ${desc}`);
+    const extra = yaConfirma ? "" : `<p>Plan <span class="aconf">a confirmar</span>: cuando llegue el plan nuevo del club se carga acá.</p>`;
+    return h + avisoFechaCard(d) + `<section class="card"><p class="big">📋 ${esc(d.fase.nombre)}</p><p>${txt(desc)}</p>${extra}</section>` + minimosCard(d.fecha);
   }
-  h += avisoCalendario(d) + avisoVigencia(d) + minimosCard(d.fecha);
+  h += avisoCalendario(d) + avisoFechaCard(d) + avisoVigencia(d) + minimosCard(d.fecha);
   const tieneGym = !!(d.sesion && (d.sesion.bloques || []).length);
   h += indicacionesCard(d.fecha, tieneGym);
   if (d.fase.selectorManual && !d.sesion) {
     h += `<section class="card"><p class="big">Día libre</p><p>Hoy no hay sesión sugerida. Si querés entrenar, <b>elegí tu sesión</b> abajo.</p></section>` + selectorSesion(d);
   } else if (d.sesion) {
     h += selectorSesion(d);
-    h += `<section class="card"><p class="big">🏋️ ${esc(d.sesion.titulo)}</p>${d.sugerida ? `<p class="nota">Sesión sugerida para hoy (día <span class="aconf">a confirmar</span>).</p>` : ""}${d.sesion.nota ? `<p class="nota">${txt(d.sesion.nota)}</p>` : ""}${d.fase.nota || d.fase.descansoSeries ? `<p class="nota">${txt(d.fase.nota || d.fase.descansoSeries)}</p>` : ""}</section>`;
+    h += `<section class="card"><p class="big">🏋️ ${esc(d.sesion.titulo)}</p>${d.sugerida ? `<p class="nota">Sesión sugerida para hoy (día <span class="aconf">a confirmar</span>).</p>` : ""}${d.fase.objetivo ? `<p class="nota"><b>Objetivo:</b> ${txt(d.fase.objetivo)}</p>` : ""}${d.sesion.nota ? `<p class="nota">${txt(d.sesion.nota)}</p>` : ""}${d.fase.nota || d.fase.descansoSeries ? `<p class="nota">${txt(d.fase.nota || d.fase.descansoSeries)}</p>` : ""}</section>`;
+    if (d.sesion.fisico) h += bloque({ ...d.sesion.fisico, titulo: d.sesion.fisico.titulo || "Preparación física" }, "fisico");
     h += (d.sesion.bloques || []).map(bloque).join("");
     h += estimuloCard(d.sesion.estimulo);
   } else {
@@ -163,12 +173,13 @@ function vistaSemana() {
     else if (d.tipo !== "entrenamiento") s = esc(d.fase.nombre) + " · a definir";
     else if (d.fase.selectorManual) s = d.sesion ? "🏋️ " + esc(d.sesion.titulo) + (d.sugerida ? ' · sugerido, <span class="aconf">a confirmar</span>' : " · elegida") : "Día libre · elegí tu sesión";
     else s = d.sesion ? "🏋️ " + esc(d.sesion.titulo) : "Descanso";
+    if (d.avisoFecha) s += ' · <span class="aconf">posible feriado</span>';
   return `<button class="sem-dia${d.fecha === hoy ? " hoy" : ""}" data-ir="${d.fecha}"><div class="d">${DIAS_LARGO[d.dia]} ${fechaCorta(d.fecha)}${d.fecha === hoy ? " · hoy" : ""}</div><div class="s">${s}</div></button>`;
   }).join("");
   const c = dias.find((d) => d.campo && !d.campo.aConfirmar);
   if (c) h += `<section class="card"><h2>🏃 Campo de la semana</h2><p class="nota">${esc(c.campo.nombre)} · semana ${c.campo.semanaPlan}: elegí ${c.campo.sesionesPorSemana} opciones distintas.</p><ol>${c.campo.opciones.map((o) => `<li>${txt(o.texto)}</li>`).join("")}</ol></section>`;
   if (dias[0].fase && dias[0].fase.selectorManual) h += `<section class="card"><p class="nota">${txt(dias[0].fase.notaSugerencia || "")} Sin campo programado.</p></section>`;
-  return h + (dias.map(avisoCalendario).find(Boolean) || "") + (dias.map(avisoVigencia).find(Boolean) || "");
+  return h + (dias.map(avisoCalendario).find(Boolean) || "") + (dias.map(avisoFechaCard).find(Boolean) || "") + (dias.map(avisoVigencia).find(Boolean) || "");
 }
 
 function leerPuesto() {

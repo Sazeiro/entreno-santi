@@ -1,12 +1,13 @@
 {
   "version": 1,
-  "actualizado": "2026-12-07",
-  "fuente": "Ale Labonia (Lapo) · Marcelo Pereira · PLAN FORWARDS y PLAN BACKS · semana feriados 7–13/12 + mínimos de diciembre (actualizado 7/12/2026)",
+  "actualizado": "2026-12-13",
+  "fuente": "Ale Labonia (Lapo) · Marcelo Pereira · PLAN FORWARDS y PLAN BACKS · gym Backs 14–27/12 (Lapo) + mínimos de diciembre",
   "config": {
     "zonaHoraria": "America/Argentina/Buenos_Aires",
     "mensajeDescanso": "Descanso. Recuperá bien para la semana.",
     "inicioPlan": "2026-11-23",
     "inicioBacksGymNuevo": "2026-11-30",
+    "inicioBacksGymDic14": "2026-12-14",
     "modalPuestoDesde": "2026-11-22",
     "posiciones": {
       "forward": {
@@ -679,6 +680,7 @@
       "nombre": "PLAN BACKS",
       "tipo": "entrenamiento",
       "inicio": "@inicioBacksGymNuevo",
+      "hasta": "@inicioBacksGymDic14-1d",
       "posiciones": [
         "back"
       ],
@@ -1271,6 +1273,425 @@
           }
         }
       }
+    },
+    {
+      "id": "backs-labonia-dic14",
+      "nombre": "PLAN BACKS",
+      "tipo": "entrenamiento",
+      "inicio": "@inicioBacksGymDic14",
+      "hasta": "2026-12-27",
+      "posiciones": [
+        "back"
+      ],
+      "descripcion": "Plan Backs San Carlos (Ale Labonia / Lapo): 2 semanas, 14–27/12 (tentativo). Semana tipo de lunes a viernes; sábado y domingo descanso.",
+      "objetivo": "Terminar con cargas altas e incorporar trabajo físico obligatorio en cada sesión de pesas.",
+      "nota": "Tríneo: marcha con 40–60 kg durante 15″. Hexagonal con saltos: 10 kg por lado, buscando velocidad en los apoyos. Club lunes, martes y jueves 21 h.",
+      "avisosFecha": {
+        "2026-12-25": "Viernes 25/12 (Navidad): posible feriado. Confirmá con el club si hay gym."
+      },
+      "semanaTipo": {
+        "lun": "Lun",
+        "mar": "Mar",
+        "mie": "Mie",
+        "jue": "Jue",
+        "vie": "Vie",
+        "sab": null,
+        "dom": null
+      },
+      "sesiones": {
+        "Lun": {
+          "titulo": "Lunes · Club 21 h",
+          "tipoDia": "club",
+          "etiqueta": "CLUB 21 H",
+          "nota": "Club a las 21 h + gym. Físico obligatorio. Todos los bloques: 4×6.",
+          "fisico": {
+            "titulo": "Preparación física",
+            "filas": [
+              [
+                "Bici con carga 7",
+                "10 × 20″ / 10″"
+              ]
+            ]
+          },
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Sentadilla frontal",
+                  "4×6"
+                ],
+                [
+                  "Hexagonal alternado",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Tirones mentón colgado",
+                  "4×6"
+                ],
+                [
+                  "Tirones dorsal remo colgado barra",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Pecho plano",
+                  "4×6"
+                ],
+                [
+                  "Dorsal toma bíceps",
+                  "4×6"
+                ],
+                [
+                  "Pelota suelo",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Trapecio barra",
+                  "4×6"
+                ],
+                [
+                  "Tríceps francés",
+                  "4×6"
+                ],
+                [
+                  "Pelota pared",
+                  "4×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "Mar": {
+          "titulo": "Martes · Club 21 h",
+          "tipoDia": "club",
+          "etiqueta": "CLUB 21 H",
+          "nota": "Tríneo frontal en el club a las 21 h + gym. Físico obligatorio. Bloques 1, 2 y 4: 4×6. Bloque 3: 4×4.",
+          "fisico": {
+            "titulo": "Preparación física",
+            "filas": [
+              [
+                "Tríneo frontal",
+                "4 × 15″ / 45″"
+              ]
+            ],
+            "nota": "En el club. Tríneo: marcha con 40–60 kg durante 15″."
+          },
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Sentadilla zercher",
+                  "4×6"
+                ],
+                [
+                  "Subida al banco frontal",
+                  "4×6"
+                ],
+                [
+                  "Saltos extensión",
+                  "6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Peso muerto hexagonal",
+                  "4×6"
+                ],
+                [
+                  "Saltos largos",
+                  "4"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Cargada",
+                  "4×4"
+                ],
+                [
+                  "Pelota contra el suelo",
+                  "6"
+                ],
+                [
+                  "Saltos al cajón",
+                  "6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Bíceps martillo",
+                  "4×6"
+                ],
+                [
+                  "Trapecio mancuernas",
+                  "4×6"
+                ],
+                [
+                  "Dominadas con peso",
+                  "4×6"
+                ],
+                [
+                  "Polea tríceps",
+                  "4×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "Mie": {
+          "titulo": "Miércoles · Gym",
+          "tipoDia": "gym",
+          "nota": "Entrenamiento personal. Físico obligatorio. Todos los bloques: 4×8.",
+          "fisico": {
+            "titulo": "Preparación física",
+            "filas": [
+              [
+                "Bici",
+                "10 × 15″ / 45″"
+              ]
+            ]
+          },
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Pecho plano mancuernas",
+                  "4×8"
+                ],
+                [
+                  "Dorsal remo a 1 brazo",
+                  "4×8"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Dorsal toma frontal",
+                  "4×8"
+                ],
+                [
+                  "Pecho inclinado barra",
+                  "4×8"
+                ],
+                [
+                  "Vuelos frontales",
+                  "4×8"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Estocada fija",
+                  "4×8"
+                ],
+                [
+                  "Prensa o sentadilla búlgara",
+                  "4×8"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Press hombros",
+                  "4×8"
+                ],
+                [
+                  "Vuelo lateral",
+                  "4×8"
+                ],
+                [
+                  "Trapecio encogido",
+                  "4×8"
+                ]
+              ]
+            }
+          ]
+        },
+        "Jue": {
+          "titulo": "Jueves · Club 21 h",
+          "tipoDia": "club",
+          "etiqueta": "CLUB 21 H",
+          "nota": "Tríneo frontal en el club a las 21 h + gym. Físico obligatorio. Todos los bloques: 4×6.",
+          "fisico": {
+            "titulo": "Preparación física",
+            "filas": [
+              [
+                "Tríneo frontal",
+                "4 × 15″ / 45″"
+              ]
+            ],
+            "nota": "En el club. Tríneo: marcha con 40–60 kg durante 15″."
+          },
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Tirones mentón desde suelo",
+                  "4×6"
+                ],
+                [
+                  "Hexagonal saltos",
+                  "4×6"
+                ]
+              ],
+              "nota": "Hexagonal con saltos: 10 kg por lado, buscando velocidad en los apoyos."
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Sentadilla detrás a 90°",
+                  "4×6"
+                ],
+                [
+                  "Saltos largos",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Cargada desde el suelo",
+                  "4×6"
+                ],
+                [
+                  "Dominadas",
+                  "4×6"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Segundo tiempo con tijera",
+                  "4×6"
+                ],
+                [
+                  "Pelota pase pared",
+                  "4×6"
+                ]
+              ]
+            }
+          ]
+        },
+        "Vie": {
+          "titulo": "Viernes · Gym",
+          "tipoDia": "gym",
+          "nota": "Entrenamiento personal. Físico obligatorio. Bloques 1–3: 4×8. Bloque 4: 4×6.",
+          "fisico": {
+            "titulo": "Preparación física",
+            "filas": [
+              [
+                "Remo o bici",
+                "10 × 30″ / 30″"
+              ]
+            ]
+          },
+          "bloques": [
+            {
+              "titulo": "Bloque 1",
+              "filas": [
+                [
+                  "Bíceps barra",
+                  "4×8"
+                ],
+                [
+                  "Tríceps polea",
+                  "4×8"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 2",
+              "filas": [
+                [
+                  "Bíceps 4-4-4",
+                  "4×8"
+                ],
+                [
+                  "Fondos con peso",
+                  "4×8"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 3",
+              "filas": [
+                [
+                  "Vuelos laterales",
+                  "4×8"
+                ],
+                [
+                  "Vuelos frontales",
+                  "4×8"
+                ],
+                [
+                  "Trapecio mancuernas",
+                  "4×8"
+                ]
+              ]
+            },
+            {
+              "titulo": "Bloque 4",
+              "filas": [
+                [
+                  "Prensa",
+                  "4×6"
+                ],
+                [
+                  "Camilla cuádriceps",
+                  "4×6"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "backs-a-confirmar",
+      "nombre": "Plan nuevo a confirmar",
+      "tipo": "a-definir",
+      "inicio": "2026-12-28",
+      "posiciones": [
+        "back"
+      ],
+      "descripcion": "Cuando el club pase el siguiente bloque se carga acá."
     },
     {
       "id": "pretemporada-2027",

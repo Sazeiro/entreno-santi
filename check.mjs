@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Chequeos mínimos de transición de planes (Node 18+).
 import { readFileSync } from "node:fs";
-import { diaDelPlan, resolverFecha, minimosDe, indicacionesGymDe } from "./logic.js";
+import { diaDelPlan, resolverFecha, minimosDe, indicacionesGymDe, avisoFechaDe } from "./logic.js";
 
 const plan = JSON.parse(readFileSync(new URL("./plan.json", import.meta.url), "utf8"));
 let failed = 0;
@@ -19,6 +19,9 @@ ok(plan.config.mensajeDescanso && !/Fin de temporada/.test(plan.config.mensajeDe
 
 ok(plan.config.inicioBacksGymNuevo === "2026-11-30", "config.inicioBacksGymNuevo = 2026-11-30");
 ok(resolverFecha("@inicioBacksGymNuevo", plan) === "2026-11-30", "@inicioBacksGymNuevo");
+ok(plan.config.inicioBacksGymDic14 === "2026-12-14", "config.inicioBacksGymDic14 = 2026-12-14");
+ok(resolverFecha("@inicioBacksGymDic14", plan) === "2026-12-14", "@inicioBacksGymDic14");
+ok(resolverFecha("@inicioBacksGymDic14-1d", plan) === "2026-12-13", "@inicioBacksGymDic14-1d");
 
 const back30 = diaDelPlan("2026-11-30", plan, { posicion: "back" });
 ok(back30.fase && back30.fase.id === "backs-labonia-dic", "Back 2026-11-30 → backs-labonia-dic");
@@ -86,8 +89,87 @@ const sevenDay = diaDelPlan("2026-11-10", plan, { posicion: "back" });
 ok(sevenDay.fase && sevenDay.fase.id !== "seven", "Back 10/11 no ve fase Seven");
 ok(sevenDay.tipo === "descanso" || sevenDay.fase.id === "descanso" || sevenDay.fase.id === "backs-labonia-dic" || sevenDay.fase.id === "pretemporada-2027", "sin Seven en 10/11");
 
-const aviso = diaDelPlan("2026-12-23", plan, { posicion: "back" });
-ok(aviso.fase && aviso.fase.avisoVigencia && aviso.fase.avisoVigencia.desde === "2026-12-23", "aviso vigencia post-22/12");
+const avisoFwd = diaDelPlan("2026-12-23", plan, { posicion: "forward" });
+ok(avisoFwd.fase && avisoFwd.fase.id === "forwards", "Forward 23/12 sigue en PLAN FORWARDS");
+ok(avisoFwd.fase.avisoVigencia && avisoFwd.fase.avisoVigencia.desde === "2026-12-23", "aviso vigencia Forwards post-22/12");
+
+const dump14 = (d) => JSON.stringify(d.sesion);
+
+// 14/12 lunes — primer día del bloque nuevo (sin semana feriados)
+const back14 = diaDelPlan("2026-12-14", plan, { posicion: "back" });
+ok(back14.fase && back14.fase.id === "backs-labonia-dic14", "Back 14/12 → backs-labonia-dic14");
+ok(!back14.especial, "Back 14/12 sin semana feriados");
+ok(back14.sesion && back14.sesion.etiqueta === "CLUB 21 H", "Back 14/12 chip CLUB 21 H");
+ok(back14.sesion.fisico && /Bici con carga 7/.test(JSON.stringify(back14.sesion.fisico)), "Back 14/12 físico: bici con carga 7");
+ok(/10 × 20″ \/ 10″/.test(JSON.stringify(back14.sesion.fisico)), "Back 14/12 físico 10 × 20″ / 10″");
+ok(back14.sesion.bloques[0].filas[0][0] === "Sentadilla frontal", "Back 14/12 B1 sentadilla frontal");
+ok(back14.sesion.bloques[0].filas[1][0] === "Hexagonal alternado", "Back 14/12 B1 hexagonal alternado");
+ok(back14.sesion.bloques[0].filas[0][1] === "4×6", "Back 14/12 bloques 4×6");
+ok(/Tirones mentón colgado/.test(dump14(back14)), "Back 14/12 B2 tirones mentón colgado");
+ok(/21 h/.test(back14.sesion.nota || ""), "Back 14/12 menciona 21 h");
+ok(/Terminar con cargas altas/.test(back14.fase.objetivo || ""), "Back 14/12 muestra objetivo del bloque");
+ok(minimosDe("2026-12-14", plan, "back"), "mínimos de diciembre siguen el 14/12");
+ok(indicacionesGymDe("2026-12-14", plan), "indicaciones Pereira siguen el 14/12");
+
+const fwd14 = diaDelPlan("2026-12-14", plan, { posicion: "forward" });
+ok(fwd14.fase && fwd14.fase.id === "forwards", "Forward 14/12 sin cambios (forwards)");
+ok(fwd14.sesion && fwd14.sesion.bloques[0].filas[0][0] === "Pecho plano", "Forward 14/12 sigue pecho plano");
+ok(fwd14.sesion.etiqueta === "CAMPO LAPO", "Forward 14/12 CAMPO LAPO");
+
+// 13/12 (domingo) y 7/12 siguen en el gym Backs anterior
+const back13 = diaDelPlan("2026-12-13", plan, { posicion: "back" });
+ok(back13.fase && back13.fase.id === "backs-labonia-dic", "Back 13/12 sigue en gym desde 30/11");
+ok(back13.especial && back13.especial.nombre === "Semana feriados", "Back 13/12 conserva chip semana feriados");
+
+// 15/12 martes
+const back15 = diaDelPlan("2026-12-15", plan, { posicion: "back" });
+ok(back15.fase && back15.fase.id === "backs-labonia-dic14", "Back 15/12 → bloque 14–27/12");
+ok(!back15.especial, "Back 15/12 sin semana feriados");
+ok(/Tríneo frontal/.test(JSON.stringify(back15.sesion.fisico)), "Back 15/12 físico tríneo frontal");
+ok(/4 × 15″ \/ 45″/.test(JSON.stringify(back15.sesion.fisico)), "Back 15/12 tríneo 4 × 15″ / 45″");
+ok(back15.sesion.bloques[0].filas[0][0] === "Sentadilla zercher", "Back 15/12 B1 sentadilla zercher");
+ok(back15.sesion.bloques[2].filas[0][1] === "4×4", "Back 15/12 B3 es 4×4");
+ok(/Dominadas con peso/.test(dump14(back15)), "Back 15/12 B4 dominadas con peso");
+ok(/Polea tríceps/.test(dump14(back15)), "Back 15/12 B4 polea tríceps");
+ok(/40–60 kg/.test(back15.fase.nota || ""), "nota de tríneo 40–60 kg");
+
+// 17/12 jueves
+const back17 = diaDelPlan("2026-12-17", plan, { posicion: "back" });
+ok(back17.fase && back17.fase.id === "backs-labonia-dic14", "Back 17/12 → bloque 14–27/12");
+ok(back17.sesion && back17.sesion.etiqueta === "CLUB 21 H", "Back 17/12 chip CLUB 21 H");
+ok(/Tríneo frontal/.test(JSON.stringify(back17.sesion.fisico)), "Back 17/12 físico tríneo");
+ok(back17.sesion.bloques[0].filas[0][0] === "Tirones mentón desde suelo", "Back 17/12 B1 tirones mentón desde suelo");
+ok(back17.sesion.bloques[0].filas[1][0] === "Hexagonal saltos", "Back 17/12 B1 hexagonal saltos");
+ok(/10 kg por lado/.test(back17.sesion.bloques[0].nota || ""), "Back 17/12 nota hexagonal 10 kg");
+ok(back17.sesion.bloques[1].filas[0][0] === "Sentadilla detrás a 90°", "Back 17/12 B2 sentadilla a 90°");
+ok(/Segundo tiempo con tijera/.test(dump14(back17)), "Back 17/12 B4 segundo tiempo con tijera");
+
+// 25/12 viernes Navidad — se marca feriado pero no se inventa otro gym
+const back25 = diaDelPlan("2026-12-25", plan, { posicion: "back" });
+ok(back25.fase && back25.fase.id === "backs-labonia-dic14", "Back 25/12 sigue en el bloque 14–27/12");
+ok(back25.avisoFecha && /Navidad/.test(back25.avisoFecha), "Back 25/12 aviso Navidad");
+ok(avisoFechaDe("2026-12-25", back25.fase) && /posible feriado/.test(avisoFechaDe("2026-12-25", back25.fase)), "avisoFechaDe 25/12 posible feriado");
+ok(!back25.avisoFecha || !/Semana feriados/.test(back25.avisoFecha), "Back 25/12 no reusa aviso 7–13/12");
+ok(back25.sesion && /Remo o bici/.test(JSON.stringify(back25.sesion.fisico)), "Back 25/12 físico remo o bici");
+ok(back25.sesion.bloques[0].filas[0][0] === "Bíceps barra", "Back 25/12 conserva gym de viernes");
+ok(back25.sesion.bloques[3].filas[0][1] === "4×6", "Back 25/12 B4 es 4×6");
+ok(!back25.especial, "Back 25/12 sin semana feriados 7–13/12");
+ok(minimosDe("2026-12-25", plan, "back"), "mínimos de diciembre el 25/12");
+
+const back18 = diaDelPlan("2026-12-18", plan, { posicion: "back" });
+ok(!back18.avisoFecha, "Back 18/12 (viernes) no marca Navidad");
+
+// 28/12 — plan nuevo a confirmar, sin inventar gym
+const back28 = diaDelPlan("2026-12-28", plan, { posicion: "back" });
+ok(back28.fase && back28.fase.id === "backs-a-confirmar", "Back 28/12 → plan nuevo a confirmar");
+ok(back28.tipo === "a-definir", "Back 28/12 tipo a-definir");
+ok(/a confirmar/i.test(back28.fase.nombre + " " + (back28.fase.descripcion || "")), "Back 28/12 texto neutro a confirmar");
+ok(!back28.sesion, "Back 28/12 sin sesión de gym inventada");
+ok(!back28.especial, "Back 28/12 sin semana feriados");
+ok(minimosDe("2026-12-28", plan, "back"), "mínimos de diciembre siguen el 28/12");
+
+const fwd28 = diaDelPlan("2026-12-28", plan, { posicion: "forward" });
+ok(fwd28.fase && fwd28.fase.id === "forwards", "Forward 28/12 sin cambios");
 
 if (failed) {
   console.error("\n" + failed + " chequeo(s) fallaron");

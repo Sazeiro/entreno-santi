@@ -29,10 +29,10 @@ export function fechaLinda(iso, conDia = true) {
 }
 export function fechaCorta(iso) { const d = new Date(aDia(iso) * DAY); return `${d.getUTCDate()}/${d.getUTCMonth() + 1}`; }
 
-// Resuelve "@inicioPlan" / "@inicioBacksGymNuevo" con offset "+3w" / "-1d" (alias @inicioPostemporada → inicioPlan).
+// Resuelve "@claveDeConfig" con offset "+3w" / "-1d" (alias @inicioPostemporada → inicioPlan).
 export function resolverFecha(valor, plan) {
   if (!valor) return null;
-  const m = /^@(inicioPlan|inicioPostemporada|inicioBacksGymNuevo)(?:([+-])(\d+)([wd]))?$/.exec(valor);
+  const m = /^@([A-Za-z][A-Za-z0-9]*)(?:([+-])(\d+)([wd]))?$/.exec(valor);
   if (!m) { aDia(valor); return valor; }
   const key = m[1] === "inicioPostemporada" ? "inicioPlan" : m[1];
   const base = plan.config[key];
@@ -92,6 +92,12 @@ export function indicacionesGymDe(iso, plan) {
   const i = plan && plan.config && plan.config.indicacionesGym;
   if (!i || !i.desde || aDia(iso) < aDia(i.desde)) return null;
   return i;
+}
+
+// Aviso puntual de una fecha (ej. posible feriado) definido en la fase.
+export function avisoFechaDe(iso, fase) {
+  if (!fase || !fase.avisosFecha) return null;
+  return fase.avisosFecha[iso] || null;
 }
 
 
@@ -182,7 +188,8 @@ export function diaDelPlan(iso, plan, ctx) {
     return { ...base, tipo: "descanso", fase, faltan: Math.max(0, aDia(inicio) - aDia(iso)), inicioPlan: inicio, proxima: siguiente, semanaProxima };
   }
   const semanaFase = semanaRelativa(iso, fase.inicioIso);
-  if (fase.tipo !== "entrenamiento") return { ...base, tipo: fase.tipo, fase, semanaFase };
+  const avisoFecha = avisoFechaDe(iso, fase);
+  if (fase.tipo !== "entrenamiento") return { ...base, tipo: fase.tipo, fase, semanaFase, avisoFecha };
   const especial = fase.semanasEspeciales && fase.semanasEspeciales[lunesDe(iso)];
   const semanaTipo = (especial && especial.dias) || fase.semanaTipo || {};
   const sesion = resolverSesion(semanaTipo[dia], fase);
@@ -191,6 +198,7 @@ export function diaDelPlan(iso, plan, ctx) {
     sesion, sugerida: !!(fase.selectorManual && sesion),
     opcionesSesion: fase.selectorManual ? Object.keys(fase.sesiones || {}) : [],
     campo: campoDe(fase, semanaFase, dia, plan, especial),
+    avisoFecha,
   };
 }
 
