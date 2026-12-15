@@ -1,0 +1,30 @@
+{
+  "name": "entreno-santi-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App privada de Santi: plan + registro de pesos (Grok Build Apps)",
+  "scripts": {
+    "sync": "node scripts/sync-shared.mjs",
+    "predev": "node scripts/sync-shared.mjs",
+    "dev": "env -u DATABASE_URL -u CURSOR_APP_ID -u VERCEL next dev -H 127.0.0.1 -p 3000",
+    "prebuild": "node scripts/sync-shared.mjs",
+    "build": "next build && node scripts/migrate.mjs",
+    "start": "next start -H 127.0.0.1 -p 3000",
+    "test": "node scripts/test-weights.mjs",
+    "migrate": "node scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "next": "^15.5.29",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/pg": "^8.11.11",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "typescript": "^5.8.2"
+  }
+}
