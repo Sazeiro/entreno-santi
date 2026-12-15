@@ -94,6 +94,7 @@ try {
   ok(me.status === 200 && me.body.email === "dev@example.com", "GET /api/me (viewer simulado)");
 
   const client_id = crypto.randomUUID();
+  const ejercicio = "Test squat " + client_id.slice(0, 8);
   const post = await j("/api/weights", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -106,7 +107,7 @@ try {
           fase_id: "backs-labonia-dic14",
           sesion_id: "Lun",
           bloque_titulo: "Bloque 1",
-          ejercicio: "Sentadilla frontal",
+          ejercicio,
           serie_n: 1,
           kg: 120,
           reps: 6,
@@ -116,18 +117,18 @@ try {
   });
   ok(post.status === 200 && post.body.rows?.length === 1, "POST /api/weights");
 
-  const last = await j("/api/weights/last?ejercicio=" + encodeURIComponent("Sentadilla frontal"));
+  const last = await j("/api/weights/last?ejercicio=" + encodeURIComponent(ejercicio));
   ok(last.status === 200 && Number(last.body.last?.kg) === 120, "GET last kg");
 
   const sum = await j("/api/weights/summary");
-  ok(sum.status === 200 && (sum.body.summary || []).some((s) => s.ejercicio === "Sentadilla frontal"), "summary");
+  ok(sum.status === 200 && (sum.body.summary || []).some((s) => s.ejercicio === ejercicio), "summary");
 
-  const hist = await j("/api/weights/summary?ejercicio=" + encodeURIComponent("Sentadilla frontal"));
+  const hist = await j("/api/weights/summary?ejercicio=" + encodeURIComponent(ejercicio));
   ok(hist.status === 200 && Number(hist.body.mejor_kg) === 120, "historial ejercicio");
 
   const csv = await fetch(base + "/api/weights/export");
   const csvText = await csv.text();
-  ok(csv.status === 200 && csvText.includes("Sentadilla frontal"), "export CSV");
+  ok(csv.status === 200 && csvText.includes(ejercicio), "export CSV");
 
   // idempotent upsert
   const post2 = await j("/api/weights", {
@@ -138,7 +139,7 @@ try {
         {
           client_id,
           fecha: "2026-12-14",
-          ejercicio: "Sentadilla frontal",
+          ejercicio,
           serie_n: 1,
           kg: 125,
           reps: 5,
@@ -146,7 +147,7 @@ try {
       ],
     }),
   });
-  const last2 = await j("/api/weights/last?ejercicio=" + encodeURIComponent("Sentadilla frontal"));
+  const last2 = await j("/api/weights/last?ejercicio=" + encodeURIComponent(ejercicio));
   ok(post2.status === 200 && Number(last2.body.last?.kg) === 125, "upsert mismo client_id");
 } catch (e) {
   console.error("FAIL request", e);
