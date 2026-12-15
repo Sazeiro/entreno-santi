@@ -601,7 +601,8 @@ function HistorialEmbed() {
               <button type="button" className="hist-item" onClick={() => setDetail(s.ejercicio)}>
                 <span className="hist-name">{s.ejercicio}</span>
                 <span className="hist-meta">
-                  Último {s.ultimo_kg} kg ({s.ultimo_fecha}) · Mejor {s.mejor_kg} kg
+                  Último {Number(s.ultimo_kg)} kg ({String(s.ultimo_fecha).slice(0, 10)}) · Mejor{" "}
+                  {Number(s.mejor_kg)} kg
                 </span>
               </button>
             </li>

@@ -71,7 +71,8 @@ export default function HistorialPage() {
                   <button type="button" className="hist-item" onClick={() => setEjercicio(s.ejercicio)}>
                     <span className="hist-name">{s.ejercicio}</span>
                     <span className="hist-meta">
-                      Último {s.ultimo_kg} kg · Mejor {s.mejor_kg} kg · {s.sesiones} días
+                      Último {Number(s.ultimo_kg)} kg · Mejor {Number(s.mejor_kg)} kg · {s.sesiones}{" "}
+                      días
                     </span>
                   </button>
                 </li>
